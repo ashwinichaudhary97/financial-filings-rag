@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Financial retrieval-augmented generation for SEC 10-K filings"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "edgartools>=6.6.0",
+    "sec2md>=0.1.25",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.3,<0.14.0"]
