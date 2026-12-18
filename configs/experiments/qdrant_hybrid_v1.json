@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "config_version": "v3",
+  "collection_name": "financial_filings_rag_hybrid_v1",
+  "dense_vector_name": "dense",
+  "sparse_vector_name": "bm25",
+  "sparse_modifier": "idf",
+  "content_payload_key": "page_content",
+  "metadata_payload_key": "metadata",
+  "chunking_config_version": "v2",
+  "embedding_config_version": "v1",
+  "sparse_embedding_config_version": "v1"
+}

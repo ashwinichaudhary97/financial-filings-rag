@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "config_version": "v1",
+  "model_id": "Qdrant/bm25",
+  "language": "english",
+  "batch_size": 64,
+  "threads": 2,
+  "parallel": null,
+  "requires_idf": true,
+  "bm25": {
+    "k": 1.2,
+    "b": 0.75,
+    "avg_len": 256.0,
+    "token_max_length": 40,
+    "disable_stemmer": false
+  }
+}

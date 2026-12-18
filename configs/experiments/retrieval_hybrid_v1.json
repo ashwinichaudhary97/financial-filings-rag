@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "config_version": "v1",
+  "fusion": "rrf",
+  "dense_prefetch_limit": 50,
+  "sparse_prefetch_limit": 50,
+  "result_limit": 20,
+  "evaluation_cutoffs": [1, 3, 5, 10, 20],
+  "empty_sparse_query_policy": "dense_fallback"
+}

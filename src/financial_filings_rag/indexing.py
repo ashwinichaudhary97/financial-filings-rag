@@ -7,9 +7,11 @@ from pathlib import Path
 
 import numpy as np
 from langchain_core.documents import Document
+from langchain_qdrant import SparseVector
 from qdrant_client import models
 
 from financial_filings_rag.documents import iter_documents
+from financial_filings_rag.sparse_artifacts import validate_sparse_vector
 
 
 def load_index_artifacts(
@@ -85,17 +87,60 @@ def load_index_artifacts(
     return documents, vectors
 
 
+def validate_index_inputs(
+    documents: list[Document],
+    vectors: np.ndarray,
+    config: dict,
+    sparse_vectors: list[SparseVector] | None = None,
+) -> None:
+    if len(documents) != len(vectors):
+        raise ValueError("Document and vector count mismatch")
+
+    sparse_name = config.get("sparse_vector_name")
+
+    if sparse_name is None:
+        if sparse_vectors is not None:
+            raise ValueError("Sparse vectors supplied for dense-only indexing")
+        return
+
+    if not sparse_name or sparse_name == config["dense_vector_name"]:
+        raise ValueError("Invalid sparse vector name")
+
+    if sparse_vectors is None:
+        raise ValueError("Sparse vectors are required for hybrid indexing")
+
+    if len(documents) != len(sparse_vectors):
+        raise ValueError("Document and sparse vector count mismatch")
+
+    for vector in sparse_vectors:
+        validate_sparse_vector(vector)
+
+
 def iter_points(
     documents: list[Document],
     vectors: np.ndarray,
     config: dict,
+    *,
+    sparse_vectors: list[SparseVector] | None = None,
 ) -> Iterator[models.PointStruct]:
-    for document, vector in zip(documents, vectors, strict=True):
+    validate_index_inputs(documents, vectors, config, sparse_vectors)
+
+    for index, (document, vector) in enumerate(zip(documents, vectors, strict=True)):
+        point_vectors = {
+            config["dense_vector_name"]: vector.tolist(),
+        }
+
+        if sparse_vectors is not None:
+            sparse = sparse_vectors[index]
+
+            point_vectors[config["sparse_vector_name"]] = models.SparseVector(
+                indices=sparse.indices,
+                values=sparse.values,
+            )
+
         yield models.PointStruct(
             id=document.id,
-            vector={
-                config["dense_vector_name"]: vector.tolist(),
-            },
+            vector=point_vectors,
             payload={
                 config["content_payload_key"]: document.page_content,
                 config["metadata_payload_key"]: document.metadata,
@@ -109,12 +154,13 @@ def index_documents(
     vectors: np.ndarray,
     config: dict,
     batch_size: int = 64,
+    *,
+    sparse_vectors: list[SparseVector] | None = None,
 ) -> int:
     if batch_size <= 0:
         raise ValueError("Batch size must be positive")
 
-    if len(documents) != len(vectors):
-        raise ValueError("Document and vector count mismatch")
+    validate_index_inputs(documents, vectors, config, sparse_vectors)
 
     name = config["collection_name"]
     uploaded = 0
@@ -122,11 +168,14 @@ def index_documents(
     for start in range(0, len(documents), batch_size):
         end = start + batch_size
 
+        sparse_batch = sparse_vectors[start:end] if sparse_vectors is not None else None
+
         points = list(
             iter_points(
                 documents[start:end],
                 vectors[start:end],
                 config,
+                sparse_vectors=sparse_batch,
             )
         )
 

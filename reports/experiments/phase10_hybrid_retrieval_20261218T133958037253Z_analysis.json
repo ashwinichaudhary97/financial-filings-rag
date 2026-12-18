@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "source_report": "reports/experiments/phase10_hybrid_retrieval_20261218T133958037253Z.json",
+  "source_report_sha256": "213ca3222303b0f02e9541409435343f14f1be280d2280137d53fd6118240d48",
+  "dataset_version": "v3",
+  "dataset_sha256": "2f2323235d0d5080fcd16fb7e61a8a5a56f026174bd6f5eb6f27d0522ac12cf1",
+  "evidence_mapping_sha256": "4d1367f0f3455548fcaa95c97a644fd9cf5f04a54b823bef99d4e37318b2dabb",
+  "company_summaries": {
+    "AAPL": {
+      "E01": {
+        "question_count": 10,
+        "answerable_count": 9,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.1111111111111111,
+            "complete_evidence_rate": 0.1111111111111111,
+            "mrr": 0.2222222222222222
+          },
+          "3": {
+            "evidence_recall": 0.3333333333333333,
+            "complete_evidence_rate": 0.3333333333333333,
+            "mrr": 0.37037037037037035
+          },
+          "5": {
+            "evidence_recall": 0.4444444444444444,
+            "complete_evidence_rate": 0.4444444444444444,
+            "mrr": 0.3925925925925926
+          },
+          "10": {
+            "evidence_recall": 0.7777777777777778,
+            "complete_evidence_rate": 0.7777777777777778,
+            "mrr": 0.425
+          },
+          "20": {
+            "evidence_recall": 0.8888888888888888,
+            "complete_evidence_rate": 0.8888888888888888,
+            "mrr": 0.43293650793650795
+          }
+        },
+        "latency_seconds": {
+          "median": 0.2860368499532342,
+          "p95": 0.8908265450270844
+        }
+      },
+      "E02": {
+        "question_count": 10,
+        "answerable_count": 9,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.1111111111111111,
+            "complete_evidence_rate": 0.1111111111111111,
+            "mrr": 0.3333333333333333
+          },
+          "3": {
+            "evidence_recall": 0.4444444444444444,
+            "complete_evidence_rate": 0.4444444444444444,
+            "mrr": 0.48148148148148145
+          },
+          "5": {
+            "evidence_recall": 0.6666666666666666,
+            "complete_evidence_rate": 0.6666666666666666,
+            "mrr": 0.5037037037037037
+          },
+          "10": {
+            "evidence_recall": 0.8888888888888888,
+            "complete_evidence_rate": 0.8888888888888888,
+            "mrr": 0.5195767195767196
+          },
+          "20": {
+            "evidence_recall": 0.8888888888888888,
+            "complete_evidence_rate": 0.8888888888888888,
+            "mrr": 0.5275132275132275
+          }
+        },
+        "latency_seconds": {
+          "median": 0.2626149000134319,
+          "p95": 0.6515691349515688
+        }
+      },
+      "E03": {
+        "question_count": 10,
+        "answerable_count": 9,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.2222222222222222,
+            "complete_evidence_rate": 0.2222222222222222,
+            "mrr": 0.2222222222222222
+          },
+          "3": {
+            "evidence_recall": 0.3333333333333333,
+            "complete_evidence_rate": 0.3333333333333333,
+            "mrr": 0.2777777777777778
+          },
+          "5": {
+            "evidence_recall": 0.3333333333333333,
+            "complete_evidence_rate": 0.3333333333333333,
+            "mrr": 0.2777777777777778
+          },
+          "10": {
+            "evidence_recall": 0.4444444444444444,
+            "complete_evidence_rate": 0.4444444444444444,
+            "mrr": 0.2962962962962963
+          },
+          "20": {
+            "evidence_recall": 0.5555555555555556,
+            "complete_evidence_rate": 0.5555555555555556,
+            "mrr": 0.30977668845315903
+          }
+        },
+        "latency_seconds": {
+          "median": 0.19159740000031888,
+          "p95": 0.19755655489861965
+        }
+      },
+      "E04": {
+        "question_count": 10,
+        "answerable_count": 9,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.2222222222222222,
+            "complete_evidence_rate": 0.2222222222222222,
+            "mrr": 0.2222222222222222
+          },
+          "3": {
+            "evidence_recall": 0.4444444444444444,
+            "complete_evidence_rate": 0.4444444444444444,
+            "mrr": 0.3148148148148148
+          },
+          "5": {
+            "evidence_recall": 0.6666666666666666,
+            "complete_evidence_rate": 0.6666666666666666,
+            "mrr": 0.387037037037037
+          },
+          "10": {
+            "evidence_recall": 0.7777777777777778,
+            "complete_evidence_rate": 0.7777777777777778,
+            "mrr": 0.387037037037037
+          },
+          "20": {
+            "evidence_recall": 0.7777777777777778,
+            "complete_evidence_rate": 0.7777777777777778,
+            "mrr": 0.3955840455840456
+          }
+        },
+        "latency_seconds": {
+          "median": 0.19480699999257922,
+          "p95": 0.44418574490118723
+        }
+      },
+      "E05": {
+        "question_count": 10,
+        "answerable_count": 9,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.2222222222222222,
+            "complete_evidence_rate": 0.2222222222222222,
+            "mrr": 0.3333333333333333
+          },
+          "3": {
+            "evidence_recall": 0.2222222222222222,
+            "complete_evidence_rate": 0.2222222222222222,
+            "mrr": 0.3333333333333333
+          },
+          "5": {
+            "evidence_recall": 0.4444444444444444,
+            "complete_evidence_rate": 0.4444444444444444,
+            "mrr": 0.4166666666666667
+          },
+          "10": {
+            "evidence_recall": 0.5555555555555556,
+            "complete_evidence_rate": 0.5555555555555556,
+            "mrr": 0.42777777777777776
+          },
+          "20": {
+            "evidence_recall": 0.7777777777777778,
+            "complete_evidence_rate": 0.7777777777777778,
+            "mrr": 0.43703703703703706
+          }
+        },
+        "latency_seconds": {
+          "median": 0.2584042497910559,
+          "p95": 0.5418024650774895
+        }
+      },
+      "E06": {
+        "question_count": 10,
+        "answerable_count": 9,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.2222222222222222,
+            "complete_evidence_rate": 0.2222222222222222,
+            "mrr": 0.4444444444444444
+          },
+          "3": {
+            "evidence_recall": 0.2222222222222222,
+            "complete_evidence_rate": 0.2222222222222222,
+            "mrr": 0.4444444444444444
+          },
+          "5": {
+            "evidence_recall": 0.6666666666666666,
+            "complete_evidence_rate": 0.6666666666666666,
+            "mrr": 0.5277777777777778
+          },
+          "10": {
+            "evidence_recall": 0.8888888888888888,
+            "complete_evidence_rate": 0.8888888888888888,
+            "mrr": 0.5401234567901234
+          },
+          "20": {
+            "evidence_recall": 0.8888888888888888,
+            "complete_evidence_rate": 0.8888888888888888,
+            "mrr": 0.5401234567901234
+          }
+        },
+        "latency_seconds": {
+          "median": 0.26418435014784336,
+          "p95": 1.1717440447770058
+        }
+      }
+    },
+    "MSFT": {
+      "E01": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "3": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "5": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "10": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.02857142857142857
+          },
+          "20": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.04523809523809524
+          }
+        },
+        "latency_seconds": {
+          "median": 0.25058129988610744,
+          "p95": 0.2708635600283742
+        }
+      },
+      "E02": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "3": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "5": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "10": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.02857142857142857
+          },
+          "20": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.0619047619047619
+          }
+        },
+        "latency_seconds": {
+          "median": 0.26766709983348846,
+          "p95": 0.3459234397858381
+        }
+      },
+      "E03": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.2
+          },
+          "3": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.26666666666666666
+          },
+          "5": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.26666666666666666
+          },
+          "10": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.29523809523809524
+          },
+          "20": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.29523809523809524
+          }
+        },
+        "latency_seconds": {
+          "median": 0.20430500013753772,
+          "p95": 0.58226101975888
+        }
+      },
+      "E04": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.4
+          },
+          "3": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.4666666666666667
+          },
+          "5": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.4666666666666667
+          },
+          "10": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.4666666666666667
+          },
+          "20": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.4666666666666667
+          }
+        },
+        "latency_seconds": {
+          "median": 0.1953078000806272,
+          "p95": 0.5973652601242064
+        }
+      },
+      "E05": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "3": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.1
+          },
+          "5": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.15
+          },
+          "10": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.15
+          },
+          "20": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.16333333333333333
+          }
+        },
+        "latency_seconds": {
+          "median": 0.2818970996886492,
+          "p95": 0.6218783801421522
+        }
+      },
+      "E06": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "3": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.2
+          },
+          "5": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.25
+          },
+          "10": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.25
+          },
+          "20": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.25
+          }
+        },
+        "latency_seconds": {
+          "median": 0.27627240028232336,
+          "p95": 0.2944188199006021
+        }
+      }
+    },
+    "WMT": {
+      "E01": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "3": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.06666666666666667
+          },
+          "5": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.16666666666666666
+          },
+          "10": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.18666666666666668
+          },
+          "20": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.18666666666666668
+          }
+        },
+        "latency_seconds": {
+          "median": 0.2821462997235358,
+          "p95": 0.30253570023924115
+        }
+      },
+      "E02": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.0,
+            "complete_evidence_rate": 0,
+            "mrr": 0.0
+          },
+          "3": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.13333333333333333
+          },
+          "5": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.18333333333333332
+          },
+          "10": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.20833333333333331
+          },
+          "20": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.20833333333333331
+          }
+        },
+        "latency_seconds": {
+          "median": 0.26699360040947795,
+          "p95": 0.2835647599771619
+        }
+      },
+      "E03": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.2
+          },
+          "3": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.26666666666666666
+          },
+          "5": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.26666666666666666
+          },
+          "10": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.32
+          },
+          "20": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.32
+          }
+        },
+        "latency_seconds": {
+          "median": 0.19757249997928739,
+          "p95": 0.19776854002848268
+        }
+      },
+      "E04": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.2
+          },
+          "3": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.26666666666666666
+          },
+          "5": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.26666666666666666
+          },
+          "10": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.32
+          },
+          "20": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.32
+          }
+        },
+        "latency_seconds": {
+          "median": 0.19203829998150468,
+          "p95": 0.2851332800462842
+        }
+      },
+      "E05": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.2
+          },
+          "3": {
+            "evidence_recall": 0.4,
+            "complete_evidence_rate": 0.4,
+            "mrr": 0.26666666666666666
+          },
+          "5": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.30666666666666664
+          },
+          "10": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.3288888888888889
+          },
+          "20": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.3288888888888889
+          }
+        },
+        "latency_seconds": {
+          "median": 0.30582959996536374,
+          "p95": 0.8797601598314939
+        }
+      },
+      "E06": {
+        "question_count": 5,
+        "answerable_count": 5,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.2
+          },
+          "3": {
+            "evidence_recall": 0.2,
+            "complete_evidence_rate": 0.2,
+            "mrr": 0.2
+          },
+          "5": {
+            "evidence_recall": 0.6,
+            "complete_evidence_rate": 0.6,
+            "mrr": 0.29
+          },
+          "10": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.315
+          },
+          "20": {
+            "evidence_recall": 0.8,
+            "complete_evidence_rate": 0.8,
+            "mrr": 0.315
+          }
+        },
+        "latency_seconds": {
+          "median": 0.28251260006800294,
+          "p95": 0.2889995199628174
+        }
+      }
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q001",
+      "question": "How much revenue did Apple earn in FY2022?",
+      "first_complete_ranks": {
+        "E01": 5,
+        "E02": 5,
+        "E03": null,
+        "E04": null,
+        "E05": 10,
+        "E06": 9
+      },
+      "dense_sparse_overlap": 3,
+      "union_candidate_count": 37,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q002",
+      "question": "What were Apple’s total assets at the end of FY2024?",
+      "first_complete_ranks": {
+        "E01": 8,
+        "E02": 7,
+        "E03": 2,
+        "E04": 2,
+        "E05": 4,
+        "E06": 4
+      },
+      "dense_sparse_overlap": 12,
+      "union_candidate_count": 28,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q003",
+      "question": "Which Mac laptops did Apple offer in FY2022?",
+      "first_complete_ranks": {
+        "E01": 2,
+        "E02": 2,
+        "E03": 1,
+        "E04": 1,
+        "E05": 1,
+        "E06": 1
+      },
+      "dense_sparse_overlap": 15,
+      "union_candidate_count": 25,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q004",
+      "question": "What were Apple’s geographic business segments in FY2023?",
+      "first_complete_ranks": {
+        "E01": 3,
+        "E02": 3,
+        "E03": 6,
+        "E04": 5,
+        "E05": 4,
+        "E06": 4
+      },
+      "dense_sparse_overlap": 10,
+      "union_candidate_count": 30,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q005",
+      "question": "How did Apple’s net income compare in FY2022 and FY2023?",
+      "first_complete_ranks": {
+        "E01": null,
+        "E02": null,
+        "E03": null,
+        "E04": null,
+        "E05": null,
+        "E06": null
+      },
+      "dense_sparse_overlap": 7,
+      "union_candidate_count": 33,
+      "union_complete_evidence": false
+    },
+    {
+      "question_id": "Q006",
+      "question": "How did Apple’s operating cash flow compare in FY2023 and FY2024?",
+      "first_complete_ranks": {
+        "E01": 9,
+        "E02": 8,
+        "E03": 17,
+        "E04": 3,
+        "E05": 12,
+        "E06": 5
+      },
+      "dense_sparse_overlap": 7,
+      "union_candidate_count": 33,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q007",
+      "question": "What percentage of Apple’s FY2025 revenue came from services?",
+      "first_complete_ranks": {
+        "E01": 6,
+        "E02": 2,
+        "E03": null,
+        "E04": 5,
+        "E05": 12,
+        "E06": 4
+      },
+      "dense_sparse_overlap": 8,
+      "union_candidate_count": 32,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q008",
+      "question": "What was Apple’s free cash flow in FY2025, using operating cash flow minus capital expenditure?",
+      "first_complete_ranks": {
+        "E01": 17,
+        "E02": 5,
+        "E03": null,
+        "E04": 7,
+        "E05": null,
+        "E06": 6
+      },
+      "dense_sparse_overlap": 10,
+      "union_candidate_count": 30,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q009",
+      "question": "How could trade restrictions affect Apple’s costs and supply chain in its FY2025 filing?",
+      "first_complete_ranks": {
+        "E01": 1,
+        "E02": 1,
+        "E03": 1,
+        "E04": 1,
+        "E05": 1,
+        "E06": 1
+      },
+      "dense_sparse_overlap": 11,
+      "union_candidate_count": 29,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q011",
+      "question": "How much did Microsoft spend on research and development in FY2022?",
+      "first_complete_ranks": {
+        "E01": 12,
+        "E02": 12,
+        "E03": null,
+        "E04": null,
+        "E05": null,
+        "E06": null
+      },
+      "dense_sparse_overlap": 4,
+      "union_candidate_count": 36,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q012",
+      "question": "What were Microsoft’s three reportable business segments in FY2023?",
+      "first_complete_ranks": {
+        "E01": null,
+        "E02": null,
+        "E03": 1,
+        "E04": 1,
+        "E05": 2,
+        "E06": 2
+      },
+      "dense_sparse_overlap": 6,
+      "union_candidate_count": 34,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q013",
+      "question": "How did Microsoft’s operating income change from FY2023 to FY2024?",
+      "first_complete_ranks": {
+        "E01": null,
+        "E02": null,
+        "E03": null,
+        "E04": null,
+        "E05": null,
+        "E06": null
+      },
+      "dense_sparse_overlap": 7,
+      "union_candidate_count": 33,
+      "union_complete_evidence": false
+    },
+    {
+      "question_id": "Q014",
+      "question": "What was Microsoft’s FY2025 operating margin, calculated as operating income divided by total revenue?",
+      "first_complete_ranks": {
+        "E01": null,
+        "E02": 12,
+        "E03": 7,
+        "E04": 1,
+        "E05": 15,
+        "E06": 2
+      },
+      "dense_sparse_overlap": 10,
+      "union_candidate_count": 30,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q015",
+      "question": "How could Microsoft’s cloud and AI infrastructure investments affect its operating costs and margins, and what resources does its datacenter expansion depend on?",
+      "first_complete_ranks": {
+        "E01": 7,
+        "E02": 7,
+        "E03": 3,
+        "E04": 3,
+        "E05": 4,
+        "E06": 4
+      },
+      "dense_sparse_overlap": 9,
+      "union_candidate_count": 31,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q016",
+      "question": "What was Walmart’s consolidated net income in FY2022, before attribution to noncontrolling interests?",
+      "first_complete_ranks": {
+        "E01": 3,
+        "E02": 3,
+        "E03": 6,
+        "E04": 6,
+        "E05": 5,
+        "E06": 5
+      },
+      "dense_sparse_overlap": 11,
+      "union_candidate_count": 29,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q017",
+      "question": "Over what period did Walmart recognize membership fee revenue in FY2023?",
+      "first_complete_ranks": {
+        "E01": 4,
+        "E02": 3,
+        "E03": 1,
+        "E04": 1,
+        "E05": 1,
+        "E06": 1
+      },
+      "dense_sparse_overlap": 10,
+      "union_candidate_count": 30,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q018",
+      "question": "How did Walmart’s operating income change from FY2023 to FY2024?",
+      "first_complete_ranks": {
+        "E01": null,
+        "E02": null,
+        "E03": null,
+        "E04": null,
+        "E05": null,
+        "E06": null
+      },
+      "dense_sparse_overlap": 8,
+      "union_candidate_count": 32,
+      "union_complete_evidence": false
+    },
+    {
+      "question_id": "Q019",
+      "question": "What percentage of Walmart’s FY2025 total revenues came from membership and other income?",
+      "first_complete_ranks": {
+        "E01": 10,
+        "E02": 8,
+        "E03": 10,
+        "E04": 10,
+        "E05": 9,
+        "E06": 8
+      },
+      "dense_sparse_overlap": 12,
+      "union_candidate_count": 28,
+      "union_complete_evidence": true
+    },
+    {
+      "question_id": "Q020",
+      "question": "When does Walmart recognize sales from gift cards, and how does it account for expected unredeemed balances?",
+      "first_complete_ranks": {
+        "E01": 4,
+        "E02": 4,
+        "E03": 3,
+        "E04": 3,
+        "E05": 3,
+        "E06": 4
+      },
+      "dense_sparse_overlap": 8,
+      "union_candidate_count": 32,
+      "union_complete_evidence": true
+    }
+  ],
+  "transitions": {
+    "1": {
+      "recovered": [
+        "Q003",
+        "Q017"
+      ],
+      "regressed": []
+    },
+    "3": {
+      "recovered": [
+        "Q012",
+        "Q014"
+      ],
+      "regressed": [
+        "Q004",
+        "Q007",
+        "Q016"
+      ]
+    },
+    "5": {
+      "recovered": [
+        "Q002",
+        "Q006",
+        "Q012",
+        "Q014",
+        "Q015"
+      ],
+      "regressed": [
+        "Q001",
+        "Q008"
+      ]
+    },
+    "10": {
+      "recovered": [
+        "Q012",
+        "Q014"
+      ],
+      "regressed": []
+    },
+    "20": {
+      "recovered": [
+        "Q012"
+      ],
+      "regressed": [
+        "Q011"
+      ]
+    }
+  },
+  "candidate_coverage": {
+    "hybrid_top20_coverage": 0.7894736842105263,
+    "dense_sparse_top20_union_coverage": 0.8421052631578947,
+    "mean_union_size": 31.157894736842106,
+    "mean_overlap": 8.842105263157896,
+    "union_success_hybrid_failure": [
+      "Q011"
+    ],
+    "hybrid_success_union_failure": []
+  },
+  "filtered_hybrid_failures": [
+    "Q005",
+    "Q011",
+    "Q013",
+    "Q018"
+  ]
+}
