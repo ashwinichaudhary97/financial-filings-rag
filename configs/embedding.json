@@ -1,0 +1,14 @@
+﻿{
+  "schema_version": 1,
+  "config_version": "v1",
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "dimensions": 384,
+  "max_sequence_length": 512,
+  "normalize_embeddings": true,
+  "precision": "float32",
+  "batch_size": 32,
+  "similarity": "cosine",
+  "document_prompt": "",
+  "query_prompt": "Represent this sentence for searching relevant passages: "
+}
