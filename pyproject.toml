@@ -6,8 +6,10 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "edgartools>=6.6.0",
+    "langchain-core>=1.9.5",
     "pydantic>=2.14.4,<3",
     "sec2md>=0.1.25",
+    "tokenizers>=1.0.0",
 ]
 
 [build-system]
