@@ -1,0 +1,11 @@
+﻿{
+  "schema_version": 1,
+  "config_version": "v1",
+  "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "backend": "torch",
+  "max_sequence_length": 512,
+  "batch_size": 8,
+  "activation": "identity",
+  "default_top_k": 5
+}
