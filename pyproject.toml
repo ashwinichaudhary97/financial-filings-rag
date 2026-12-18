@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "edgartools>=6.6.0",
+    "pydantic>=2.14.4,<3",
     "sec2md>=0.1.25",
 ]
 

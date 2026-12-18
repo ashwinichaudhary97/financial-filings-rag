@@ -23,3 +23,6 @@ wheels/
 data/raw/
 data/processed/
 data/embeddings/
+
+/data/evaluation/candidate_questions.jsonl
+candidate_schema.json

@@ -279,6 +279,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "edgartools" },
+    { name = "pydantic" },
     { name = "sec2md" },
 ]
 
@@ -291,6 +292,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "edgartools", specifier = ">=6.6.0" },
+    { name = "pydantic", specifier = ">=2.14.4,<3" },
     { name = "sec2md", specifier = ">=0.1.25" },
 ]
 
