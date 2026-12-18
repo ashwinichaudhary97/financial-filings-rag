@@ -7,6 +7,8 @@ from pathlib import Path
 
 from sec2md import extract_sections, parse_filing
 
+from financial_filings_rag.storage import store_document
+
 
 def parse_document(source_dir: Path, output_dir: Path) -> None:
     """Parse one filing and preserve its page and section structures."""
@@ -27,9 +29,6 @@ def parse_document(source_dir: Path, output_dir: Path) -> None:
         filing_type=metadata["form"],
     )
 
-    if not sections:
-        raise ValueError(f"No sections extracted: {source_dir.name}")
-
     metadata.update(
         {
             "schema_version": 1,
@@ -45,21 +44,12 @@ def parse_document(source_dir: Path, output_dir: Path) -> None:
         }
     )
 
-    destination = output_dir / metadata["accession_number"]
-
-    documents = {
-        "metadata.json": metadata,
-        "pages.json": [page.model_dump(mode="json") for page in pages],
-        "sections.json": [section.model_dump(mode="json") for section in sections],
-    }
-
-    destination.mkdir(parents=True, exist_ok=True)
-
-    for filename, document in documents.items():
-        (destination / filename).write_text(
-            json.dumps(document, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
+    store_document(
+        metadata,
+        [page.model_dump(mode="json") for page in pages],
+        [section.model_dump(mode="json") for section in sections],
+        output_dir,
+    )
 
     print(
         f"Parsed: {metadata['ticker']} {metadata['fiscal_year']} | "
