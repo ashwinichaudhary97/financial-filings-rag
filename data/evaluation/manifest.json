@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_version": "v3",
+  "dataset_version": "v4",
   "corpus_version": "v2",
   "storage_schema_version": 2,
   "parser": "sec2md",

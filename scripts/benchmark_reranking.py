@@ -29,7 +29,7 @@ from financial_filings_rag.retrieval_metrics import (
 SOURCE_REPORT = Path(
     "reports/experiments/phase10_hybrid_retrieval_20261218T133958037253Z.json"
 )
-DATASET_PATH = Path("data/evaluation/golden_dataset.jsonl")
+DATASET_PATH = Path("data/evaluation/versions/v3/golden_dataset.jsonl")
 MAPPING_PATH = Path(
     "data/processed/evidence_mappings/experiments/baseline_400_dataset_v3.json"
 )

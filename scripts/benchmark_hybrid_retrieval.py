@@ -46,7 +46,7 @@ def file_hash(path: Path) -> str:
 def main() -> None:
     torch.set_num_threads(2)
 
-    dataset_path = Path("data/evaluation/golden_dataset.jsonl")
+    dataset_path = Path("data/evaluation/versions/v3/golden_dataset.jsonl")
     mapping_path = Path(
         "data/processed/evidence_mappings/experiments/baseline_400_dataset_v3.json"
     )

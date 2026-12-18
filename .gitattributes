@@ -1,3 +1,9 @@
 data/evaluation/*.json text eol=lf
 data/evaluation/*.jsonl text eol=lf
 reports/experiments/*.json text eol=lf
+data/evaluation/golden_dataset.jsonl -text
+data/evaluation/versions/**/golden_dataset.jsonl -text
+data/evaluation/manifest.json -text
+data/evaluation/versions/**/manifest.json -text
+reports/experiments/*.json -text
+reports/phase11_evidence_refinement.md -text
