@@ -1,0 +1,5273 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-18T10:41:32.935542+00:00",
+  "base_git_commit": "6f284a6672616959c2ec80d9042e89272f96f460",
+  "dataset_sha256": "0d8f50b60fee2b04486f2e072eae1cc20214b81e005ace2871b554853d41d683",
+  "evidence_mapping_sha256": "e91f8c938625cc0545639bbb304db564dcd119f35331623bd2d0db05f2bc5fb3",
+  "embedding_config": {
+    "schema_version": 1,
+    "config_version": "v1",
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimensions": 384,
+    "max_sequence_length": 512,
+    "normalize_embeddings": true,
+    "precision": "float32",
+    "batch_size": 32,
+    "similarity": "cosine",
+    "document_prompt": "",
+    "query_prompt": "Represent this sentence for searching relevant passages: "
+  },
+  "qdrant_config": {
+    "schema_version": 1,
+    "config_version": "v1",
+    "collection_name": "financial_filings_rag_dense_v1",
+    "dense_vector_name": "dense",
+    "content_payload_key": "page_content",
+    "metadata_payload_key": "metadata",
+    "chunking_config_version": "v2",
+    "embedding_config_version": "v1"
+  },
+  "document_count": 560,
+  "cutoffs": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "cpu_threads": 2,
+  "experiment_definitions": {
+    "E01": "Unfiltered dense retrieval",
+    "E02": "Query-derived metadata-filtered dense retrieval"
+  },
+  "experiments": {
+    "E01": {
+      "summary": {
+        "question_count": 10,
+        "answerable_count": 9,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.1111111111111111,
+            "complete_evidence_rate": 0.1111111111111111,
+            "mrr": 0.2222222222222222
+          },
+          "3": {
+            "evidence_recall": 0.2222222222222222,
+            "complete_evidence_rate": 0.2222222222222222,
+            "mrr": 0.3148148148148148
+          },
+          "5": {
+            "evidence_recall": 0.3333333333333333,
+            "complete_evidence_rate": 0.3333333333333333,
+            "mrr": 0.337037037037037
+          },
+          "10": {
+            "evidence_recall": 0.5555555555555556,
+            "complete_evidence_rate": 0.5555555555555556,
+            "mrr": 0.3509259259259259
+          },
+          "20": {
+            "evidence_recall": 0.8888888888888888,
+            "complete_evidence_rate": 0.8888888888888888,
+            "mrr": 0.3640432098765432
+          }
+        },
+        "latency_seconds": {
+          "median": 0.19997925008647144,
+          "p95": 0.21113211505580692
+        }
+      },
+      "questions": [
+        {
+          "question_id": "Q001",
+          "question": "How much revenue did Apple earn in FY2022?",
+          "answerability": "answerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.2115458003245294,
+          "retrieved": [
+            {
+              "chunk_id": "1091a3f6-1752-51e6-86fe-d3197ec33a8a",
+              "score": 0.7640548,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 414
+            },
+            {
+              "chunk_id": "c4f3dcb5-2001-5bba-ad43-8793d6b2c2cb",
+              "score": 0.7522762,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                38
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "413efdb2-fe0b-530f-94f8-d5b67e79c5db",
+              "score": 0.74697924,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 315
+            },
+            {
+              "chunk_id": "d5ab112d-3174-5eb2-8d1d-b6eaf7c42c95",
+              "score": 0.74595225,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                37,
+                38
+              ],
+              "embedding_token_count": 283
+            },
+            {
+              "chunk_id": "9837d6ea-7411-525f-a2c8-5f454d8ac13d",
+              "score": 0.74568856,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "94c789a2-f65b-566b-9164-e23199f764d2",
+              "score": 0.7443397,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 311
+            },
+            {
+              "chunk_id": "e9c9cadc-4fe5-5eef-8d69-708612f4ad09",
+              "score": 0.7352731,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 478
+            },
+            {
+              "chunk_id": "8c3fce2d-6ed0-5590-9c71-93b8c967cad0",
+              "score": 0.73504424,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 436
+            },
+            {
+              "chunk_id": "1cec7a1c-71df-5391-88e2-00ac5864cf3e",
+              "score": 0.7319807,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 173
+            },
+            {
+              "chunk_id": "14aa8372-3ec9-5708-99c2-2bf5b3f623b3",
+              "score": 0.7318151,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 181
+            },
+            {
+              "chunk_id": "c4cb072f-f7e4-5203-9b4e-0301d8d5d2d6",
+              "score": 0.7303332,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 485
+            },
+            {
+              "chunk_id": "9b5fae7b-0d26-5bc8-9ee0-5d2d9eec26e7",
+              "score": 0.7296535,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "adb0eb16-7fbb-5d52-9b62-a12c120dfc75",
+              "score": 0.7284918,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 435
+            },
+            {
+              "chunk_id": "8d6bd81e-8396-5eee-b902-539bc972563c",
+              "score": 0.728346,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                30
+              ],
+              "embedding_token_count": 436
+            },
+            {
+              "chunk_id": "7791aade-9b92-5c77-ab9c-45025974afe9",
+              "score": 0.72730434,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 446
+            },
+            {
+              "chunk_id": "6e064638-eb7e-5b9f-a5c9-67c9b7000d12",
+              "score": 0.7266651,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34,
+                35
+              ],
+              "embedding_token_count": 484
+            },
+            {
+              "chunk_id": "4f6c1437-d64a-5970-9bcf-9c78cc1532c2",
+              "score": 0.724448,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                41,
+                42
+              ],
+              "embedding_token_count": 452
+            },
+            {
+              "chunk_id": "dfdfd996-d054-5a26-9f72-c23cb401631c",
+              "score": 0.7242715,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 188
+            },
+            {
+              "chunk_id": "afdbf6b6-7caa-564b-9796-de4ef92d9b7c",
+              "score": 0.72194105,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                32
+              ],
+              "embedding_token_count": 388
+            },
+            {
+              "chunk_id": "8e78614a-f4b2-5cbe-8e5d-037dbea7c05b",
+              "score": 0.7210939,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 423
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.2
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.2
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.2
+            }
+          }
+        },
+        {
+          "question_id": "Q002",
+          "question": "What were Apple’s total assets at the end of FY2024?",
+          "answerability": "answerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.19847230007871985,
+          "retrieved": [
+            {
+              "chunk_id": "339312cf-a2f1-58b0-be59-31c7f904ab50",
+              "score": 0.7978847,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                41,
+                42
+              ],
+              "embedding_token_count": 401
+            },
+            {
+              "chunk_id": "f6afd2a8-c74f-5eed-81d1-c03895d7d079",
+              "score": 0.7958412,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                50,
+                51
+              ],
+              "embedding_token_count": 417
+            },
+            {
+              "chunk_id": "5d06b4c9-20f9-5430-bc87-17428890ac4d",
+              "score": 0.7947593,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                43
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "fecf19b7-c652-5a91-9736-edb5760603dd",
+              "score": 0.7947585,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                43
+              ],
+              "embedding_token_count": 447
+            },
+            {
+              "chunk_id": "4a3defc1-0a9b-553a-a67f-439dbe43ff5f",
+              "score": 0.79404145,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                44
+              ],
+              "embedding_token_count": 434
+            },
+            {
+              "chunk_id": "1aae81c6-c43a-5ff4-aae4-92733c5c78b5",
+              "score": 0.7895812,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                41
+              ],
+              "embedding_token_count": 277
+            },
+            {
+              "chunk_id": "e9c9cadc-4fe5-5eef-8d69-708612f4ad09",
+              "score": 0.78917557,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 478
+            },
+            {
+              "chunk_id": "233ba2cb-5c47-5dd4-bce6-e3623787b072",
+              "score": 0.7886845,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 461
+            },
+            {
+              "chunk_id": "1228abe4-696d-5131-a553-9c40cdfaf60a",
+              "score": 0.7872862,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                43
+              ],
+              "embedding_token_count": 447
+            },
+            {
+              "chunk_id": "17ab544e-c37f-5d6a-be2d-6ac1cefd488b",
+              "score": 0.78665096,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49,
+                50
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "c16d4f40-2a11-5af3-87eb-df14c25e313c",
+              "score": 0.7858601,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 454
+            },
+            {
+              "chunk_id": "0d683496-fc23-598c-957f-9ce01b9c3c04",
+              "score": 0.784785,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 462
+            },
+            {
+              "chunk_id": "c4cb072f-f7e4-5203-9b4e-0301d8d5d2d6",
+              "score": 0.7846478,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 485
+            },
+            {
+              "chunk_id": "5d55e170-73fb-50c3-9137-0d129f5f2b78",
+              "score": 0.7838892,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                41
+              ],
+              "embedding_token_count": 444
+            },
+            {
+              "chunk_id": "ac1afb19-38af-5ff8-ac78-c30ec39fd1a1",
+              "score": 0.7836659,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                32
+              ],
+              "embedding_token_count": 461
+            },
+            {
+              "chunk_id": "d80ef85e-94c4-5cab-80c4-9ae51fe1703c",
+              "score": 0.7816137,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                50,
+                51
+              ],
+              "embedding_token_count": 416
+            },
+            {
+              "chunk_id": "44dec16b-18cc-5c0a-bd65-8d0feb28da39",
+              "score": 0.7814664,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                41
+              ],
+              "embedding_token_count": 351
+            },
+            {
+              "chunk_id": "6e064638-eb7e-5b9f-a5c9-67c9b7000d12",
+              "score": 0.7812989,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34,
+                35
+              ],
+              "embedding_token_count": 484
+            },
+            {
+              "chunk_id": "71791174-f74e-53d0-bb8f-6246f20e60f9",
+              "score": 0.7775564,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                41
+              ],
+              "embedding_token_count": 277
+            },
+            {
+              "chunk_id": "45b66691-e12f-5fff-a16e-e5cc0d66c685",
+              "score": 0.7768991,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 449
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.125
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.125
+            }
+          }
+        },
+        {
+          "question_id": "Q003",
+          "question": "Which Mac laptops did Apple offer in FY2022?",
+          "answerability": "answerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.21062649972736835,
+          "retrieved": [
+            {
+              "chunk_id": "37f0fb4c-5c7d-5fc0-9b4e-cea3f37f40a1",
+              "score": 0.6712787,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 392
+            },
+            {
+              "chunk_id": "46265095-66ec-54c9-8088-eb9cdcb51310",
+              "score": 0.6680246,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 387
+            },
+            {
+              "chunk_id": "b18d535b-a54d-5faa-88e0-166c3fcbdfc1",
+              "score": 0.66722524,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 286
+            },
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.6667266,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "1091a3f6-1752-51e6-86fe-d3197ec33a8a",
+              "score": 0.6454439,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 414
+            },
+            {
+              "chunk_id": "9b5fae7b-0d26-5bc8-9ee0-5d2d9eec26e7",
+              "score": 0.6395668,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "6662bfd6-0951-500c-90ab-bd3b61eb6b89",
+              "score": 0.6337377,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 406
+            },
+            {
+              "chunk_id": "7ebe2d39-a0bb-55a2-b00f-1721523403b3",
+              "score": 0.63138604,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "f3a1907c-f794-5414-9a8e-17deca5dd92f",
+              "score": 0.6306305,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "14aff835-8932-51df-ad1d-6154366c81d0",
+              "score": 0.630561,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23,
+                24
+              ],
+              "embedding_token_count": 380
+            },
+            {
+              "chunk_id": "f1249268-aa41-5e60-a681-3ad274dec2b7",
+              "score": 0.6298504,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "3e84d714-2b3f-5008-b7d4-584f821a7265",
+              "score": 0.62944144,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 402
+            },
+            {
+              "chunk_id": "ea1e2fe9-68e2-56d4-8bc3-1dc11170b251",
+              "score": 0.62909544,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 411
+            },
+            {
+              "chunk_id": "65d814be-93b4-51ce-9a3e-822e5f44001f",
+              "score": 0.62511814,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "40613a6d-5627-5b9e-9f50-b25f7eba776e",
+              "score": 0.6245707,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 428
+            },
+            {
+              "chunk_id": "bc6f338a-3ca0-5c66-9184-ad76ae5c2144",
+              "score": 0.6198342,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 405
+            },
+            {
+              "chunk_id": "9955643c-ed1b-5f58-b0ce-e3dfe151133d",
+              "score": 0.6140375,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 410
+            },
+            {
+              "chunk_id": "4e74b3e9-8538-5976-9a7c-4c63959b07e7",
+              "score": 0.61136055,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                24,
+                25
+              ],
+              "embedding_token_count": 430
+            },
+            {
+              "chunk_id": "3e0a3b47-8f15-535f-aff3-965f7d3de875",
+              "score": 0.60780454,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                59
+              ],
+              "embedding_token_count": 433
+            },
+            {
+              "chunk_id": "413efdb2-fe0b-530f-94f8-d5b67e79c5db",
+              "score": 0.6052779,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 315
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.0625
+            }
+          }
+        },
+        {
+          "question_id": "Q004",
+          "question": "What were Apple’s geographic business segments in FY2023?",
+          "answerability": "answerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.1954338001087308,
+          "retrieved": [
+            {
+              "chunk_id": "3f53b85a-d945-586a-9bac-a67d2f7bb5aa",
+              "score": 0.7349209,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                4,
+                5
+              ],
+              "embedding_token_count": 419
+            },
+            {
+              "chunk_id": "31976a40-97cd-59d0-829d-fc8c24fb3b7d",
+              "score": 0.73206055,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                4,
+                5
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "468041a0-3340-538e-9f6a-32448fe8f07a",
+              "score": 0.72675,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 410
+            },
+            {
+              "chunk_id": "b5987301-5353-57e3-90e5-96054cc75da0",
+              "score": 0.72411346,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                4,
+                5
+              ],
+              "embedding_token_count": 411
+            },
+            {
+              "chunk_id": "14aff835-8932-51df-ad1d-6154366c81d0",
+              "score": 0.7237897,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23,
+                24
+              ],
+              "embedding_token_count": 380
+            },
+            {
+              "chunk_id": "72e51ffe-1cef-5564-a3e4-cb1fd9403037",
+              "score": 0.7224658,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                51
+              ],
+              "embedding_token_count": 319
+            },
+            {
+              "chunk_id": "40613a6d-5627-5b9e-9f50-b25f7eba776e",
+              "score": 0.71496695,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 428
+            },
+            {
+              "chunk_id": "7ebe2d39-a0bb-55a2-b00f-1721523403b3",
+              "score": 0.71439755,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "b18d535b-a54d-5faa-88e0-166c3fcbdfc1",
+              "score": 0.7089799,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 286
+            },
+            {
+              "chunk_id": "8d38f6af-b599-5a2d-88a7-a66b5350c8e0",
+              "score": 0.7061405,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                48,
+                49
+              ],
+              "embedding_token_count": 393
+            },
+            {
+              "chunk_id": "e4a3faf0-a6a8-5cbe-8167-35a9756240f6",
+              "score": 0.70575565,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 408
+            },
+            {
+              "chunk_id": "a1b50ea3-9d12-5b74-9797-c7728dc9208f",
+              "score": 0.6975013,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                48,
+                49
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "3172e44e-ba0a-5b05-916a-b022d87f0025",
+              "score": 0.69744456,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                48
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "f1249268-aa41-5e60-a681-3ad274dec2b7",
+              "score": 0.6965896,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "65d814be-93b4-51ce-9a3e-822e5f44001f",
+              "score": 0.69493514,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "9955643c-ed1b-5f58-b0ce-e3dfe151133d",
+              "score": 0.69475406,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 410
+            },
+            {
+              "chunk_id": "413efdb2-fe0b-530f-94f8-d5b67e79c5db",
+              "score": 0.6888264,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 315
+            },
+            {
+              "chunk_id": "17868a77-40e9-538d-9bca-3eb32f94e95d",
+              "score": 0.6882026,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.68772924,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.6871318,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.3333333333333333
+            },
+            "5": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.3333333333333333
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.3333333333333333
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "question_id": "Q005",
+          "question": "How did Apple’s net income compare in FY2022 and FY2023?",
+          "answerability": "answerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.19887720001861453,
+          "retrieved": [
+            {
+              "chunk_id": "f3a1907c-f794-5414-9a8e-17deca5dd92f",
+              "score": 0.7367282,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "8e78614a-f4b2-5cbe-8e5d-037dbea7c05b",
+              "score": 0.7320452,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "ea1e2fe9-68e2-56d4-8bc3-1dc11170b251",
+              "score": 0.72812665,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 411
+            },
+            {
+              "chunk_id": "4f6c1437-d64a-5970-9bcf-9c78cc1532c2",
+              "score": 0.7235154,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                41,
+                42
+              ],
+              "embedding_token_count": 452
+            },
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.72320193,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "e9c9cadc-4fe5-5eef-8d69-708612f4ad09",
+              "score": 0.72296375,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 478
+            },
+            {
+              "chunk_id": "413efdb2-fe0b-530f-94f8-d5b67e79c5db",
+              "score": 0.72095764,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 315
+            },
+            {
+              "chunk_id": "8c042604-c59c-5399-b39e-45daf27fb79c",
+              "score": 0.7206721,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23,
+                24
+              ],
+              "embedding_token_count": 432
+            },
+            {
+              "chunk_id": "e4a3faf0-a6a8-5cbe-8167-35a9756240f6",
+              "score": 0.7205437,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 408
+            },
+            {
+              "chunk_id": "37f0fb4c-5c7d-5fc0-9b4e-cea3f37f40a1",
+              "score": 0.72009444,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 392
+            },
+            {
+              "chunk_id": "46265095-66ec-54c9-8088-eb9cdcb51310",
+              "score": 0.7184279,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 387
+            },
+            {
+              "chunk_id": "dd93361b-ad4c-5927-ba14-1163d0ae2df2",
+              "score": 0.715214,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                26,
+                27
+              ],
+              "embedding_token_count": 376
+            },
+            {
+              "chunk_id": "b1e1adf4-17cd-5574-ac72-0d4c02ce40ff",
+              "score": 0.7125397,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                42
+              ],
+              "embedding_token_count": 332
+            },
+            {
+              "chunk_id": "6e064638-eb7e-5b9f-a5c9-67c9b7000d12",
+              "score": 0.7124706,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34,
+                35
+              ],
+              "embedding_token_count": 484
+            },
+            {
+              "chunk_id": "730264d2-0d5e-5af2-82e5-e6bb09ebe1eb",
+              "score": 0.7120891,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 415
+            },
+            {
+              "chunk_id": "6597da26-a1ce-5fbb-bde0-3917304e9ee2",
+              "score": 0.7114381,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                21,
+                22
+              ],
+              "embedding_token_count": 368
+            },
+            {
+              "chunk_id": "3e84d714-2b3f-5008-b7d4-584f821a7265",
+              "score": 0.7096823,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 402
+            },
+            {
+              "chunk_id": "9b5fae7b-0d26-5bc8-9ee0-5d2d9eec26e7",
+              "score": 0.70679,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "19427ce0-5ac3-5e84-8905-4e7128be3331",
+              "score": 0.7066386,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "112ef873-fc65-51d5-bb08-454be1357133",
+              "score": 0.7066129,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                22,
+                23
+              ],
+              "embedding_token_count": 370
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "20": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "Q006",
+          "question": "How did Apple’s operating cash flow compare in FY2023 and FY2024?",
+          "answerability": "answerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.20224309992045164,
+          "retrieved": [
+            {
+              "chunk_id": "e9c9cadc-4fe5-5eef-8d69-708612f4ad09",
+              "score": 0.75642055,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 478
+            },
+            {
+              "chunk_id": "6e064638-eb7e-5b9f-a5c9-67c9b7000d12",
+              "score": 0.740607,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34,
+                35
+              ],
+              "embedding_token_count": 484
+            },
+            {
+              "chunk_id": "c4cb072f-f7e4-5203-9b4e-0301d8d5d2d6",
+              "score": 0.73680913,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 485
+            },
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.7347912,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "37f0fb4c-5c7d-5fc0-9b4e-cea3f37f40a1",
+              "score": 0.7304272,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 392
+            },
+            {
+              "chunk_id": "d6be55e8-95f5-59e6-9506-73ad62ca672f",
+              "score": 0.726714,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34
+              ],
+              "embedding_token_count": 442
+            },
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.725715,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "f3a1907c-f794-5414-9a8e-17deca5dd92f",
+              "score": 0.7223985,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "45b66691-e12f-5fff-a16e-e5cc0d66c685",
+              "score": 0.7223886,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 449
+            },
+            {
+              "chunk_id": "6ef63f84-c1d8-5c72-ae89-fb0ef3752359",
+              "score": 0.7202034,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 447
+            },
+            {
+              "chunk_id": "7791aade-9b92-5c77-ab9c-45025974afe9",
+              "score": 0.7193218,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 446
+            },
+            {
+              "chunk_id": "bbce2856-b98a-51e2-a2f7-0cebe37d175f",
+              "score": 0.7127316,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 351
+            },
+            {
+              "chunk_id": "8c042604-c59c-5399-b39e-45daf27fb79c",
+              "score": 0.70690954,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23,
+                24
+              ],
+              "embedding_token_count": 432
+            },
+            {
+              "chunk_id": "46265095-66ec-54c9-8088-eb9cdcb51310",
+              "score": 0.7064041,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 387
+            },
+            {
+              "chunk_id": "41e0b7ea-beea-56df-928c-210f7560cb22",
+              "score": 0.70412093,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                36,
+                37
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "8f59749a-2570-5b0a-8e6c-4e6261cadac3",
+              "score": 0.701495,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 432
+            },
+            {
+              "chunk_id": "d0dda3f7-50e0-502c-be93-79eb94784952",
+              "score": 0.70125926,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 444
+            },
+            {
+              "chunk_id": "e4a3faf0-a6a8-5cbe-8167-35a9756240f6",
+              "score": 0.6999047,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 408
+            },
+            {
+              "chunk_id": "921c4b0e-1088-5e02-b7f8-1dd6fcd21c70",
+              "score": 0.69530845,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 388
+            },
+            {
+              "chunk_id": "d96d929d-510a-5c75-aa66-7e3afb7b6d6e",
+              "score": 0.6949933,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 428
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 1.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 1.0
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "Q007",
+          "question": "What percentage of Apple’s FY2025 revenue came from services?",
+          "answerability": "answerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.20300199976190925,
+          "retrieved": [
+            {
+              "chunk_id": "6662bfd6-0951-500c-90ab-bd3b61eb6b89",
+              "score": 0.77215147,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 406
+            },
+            {
+              "chunk_id": "d5ab112d-3174-5eb2-8d1d-b6eaf7c42c95",
+              "score": 0.76715004,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                37,
+                38
+              ],
+              "embedding_token_count": 283
+            },
+            {
+              "chunk_id": "3e84d714-2b3f-5008-b7d4-584f821a7265",
+              "score": 0.7625777,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 402
+            },
+            {
+              "chunk_id": "9b5fae7b-0d26-5bc8-9ee0-5d2d9eec26e7",
+              "score": 0.74767417,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "1091a3f6-1752-51e6-86fe-d3197ec33a8a",
+              "score": 0.7473432,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 414
+            },
+            {
+              "chunk_id": "c4f3dcb5-2001-5bba-ad43-8793d6b2c2cb",
+              "score": 0.74729407,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                38
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "de7feb8f-c564-54fc-b19f-a237eb574095",
+              "score": 0.7424395,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                37
+              ],
+              "embedding_token_count": 314
+            },
+            {
+              "chunk_id": "921c4b0e-1088-5e02-b7f8-1dd6fcd21c70",
+              "score": 0.7387712,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 388
+            },
+            {
+              "chunk_id": "ea1e2fe9-68e2-56d4-8bc3-1dc11170b251",
+              "score": 0.7369646,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 411
+            },
+            {
+              "chunk_id": "94c789a2-f65b-566b-9164-e23199f764d2",
+              "score": 0.7322359,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 311
+            },
+            {
+              "chunk_id": "a088c6f7-2646-5b8e-90b0-47749f27f7a6",
+              "score": 0.73218584,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                37
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "a2910230-f24d-5d24-9917-c70f1f01e8f5",
+              "score": 0.72937834,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 379
+            },
+            {
+              "chunk_id": "fd1d95fa-aa3b-5d7f-b4e2-22321936b938",
+              "score": 0.7255162,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                25
+              ],
+              "embedding_token_count": 384
+            },
+            {
+              "chunk_id": "1cec7a1c-71df-5391-88e2-00ac5864cf3e",
+              "score": 0.72465634,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 173
+            },
+            {
+              "chunk_id": "c296ad0e-e0c9-5b60-a5ee-08e61d1f35d8",
+              "score": 0.7228267,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                4
+              ],
+              "embedding_token_count": 415
+            },
+            {
+              "chunk_id": "91a6f03e-839b-523e-a8f9-02d0e1de0ca7",
+              "score": 0.7218548,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                25
+              ],
+              "embedding_token_count": 401
+            },
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.72152895,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "adb0eb16-7fbb-5d52-9b62-a12c120dfc75",
+              "score": 0.72011733,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 435
+            },
+            {
+              "chunk_id": "727c7a38-f67f-5d2d-9c31-f4cf94fb19d7",
+              "score": 0.7173132,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                24,
+                25
+              ],
+              "embedding_token_count": 398
+            },
+            {
+              "chunk_id": "5243603d-6d98-57d9-9b38-b73f50a4acb6",
+              "score": 0.71528697,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 200
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.05555555555555555
+            }
+          }
+        },
+        {
+          "question_id": "Q008",
+          "question": "What was Apple’s free cash flow in FY2025, using operating cash flow minus capital expenditure?",
+          "answerability": "answerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.19896710012108088,
+          "retrieved": [
+            {
+              "chunk_id": "e9c9cadc-4fe5-5eef-8d69-708612f4ad09",
+              "score": 0.7609808,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 478
+            },
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.7568512,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "6e064638-eb7e-5b9f-a5c9-67c9b7000d12",
+              "score": 0.75601715,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34,
+                35
+              ],
+              "embedding_token_count": 484
+            },
+            {
+              "chunk_id": "c4cb072f-f7e4-5203-9b4e-0301d8d5d2d6",
+              "score": 0.75533414,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 485
+            },
+            {
+              "chunk_id": "6ef63f84-c1d8-5c72-ae89-fb0ef3752359",
+              "score": 0.7506242,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 447
+            },
+            {
+              "chunk_id": "7791aade-9b92-5c77-ab9c-45025974afe9",
+              "score": 0.7495092,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 446
+            },
+            {
+              "chunk_id": "d6be55e8-95f5-59e6-9506-73ad62ca672f",
+              "score": 0.7479237,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34
+              ],
+              "embedding_token_count": 442
+            },
+            {
+              "chunk_id": "bbce2856-b98a-51e2-a2f7-0cebe37d175f",
+              "score": 0.7444136,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 351
+            },
+            {
+              "chunk_id": "45b66691-e12f-5fff-a16e-e5cc0d66c685",
+              "score": 0.7440119,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 449
+            },
+            {
+              "chunk_id": "8f59749a-2570-5b0a-8e6c-4e6261cadac3",
+              "score": 0.7379268,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 432
+            },
+            {
+              "chunk_id": "c5ae1270-01c3-5c8d-8f4b-48b9f2d9329d",
+              "score": 0.7318845,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                44
+              ],
+              "embedding_token_count": 346
+            },
+            {
+              "chunk_id": "d0dda3f7-50e0-502c-be93-79eb94784952",
+              "score": 0.72759104,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 444
+            },
+            {
+              "chunk_id": "12fceb1c-6337-5076-932b-15bc6afb52e1",
+              "score": 0.72564316,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                44
+              ],
+              "embedding_token_count": 348
+            },
+            {
+              "chunk_id": "8aa2822c-474f-5d91-be88-6bd607b450f5",
+              "score": 0.7249139,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34
+              ],
+              "embedding_token_count": 505
+            },
+            {
+              "chunk_id": "695fafb5-8718-5b43-a02f-5f248358f0b1",
+              "score": 0.7242038,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 502
+            },
+            {
+              "chunk_id": "41e0b7ea-beea-56df-928c-210f7560cb22",
+              "score": 0.7239623,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                36,
+                37
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "19427ce0-5ac3-5e84-8905-4e7128be3331",
+              "score": 0.72241485,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "c0df1ce0-f434-5b5c-9ff9-30568b01e231",
+              "score": 0.72142845,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                27,
+                28
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "4794c783-e5d8-52c6-9d1a-df8d5c2c4b70",
+              "score": 0.71703064,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                44
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "028f7a5f-11da-5527-9565-4ce94f8a4437",
+              "score": 0.7128099,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 462
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.5
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.5
+            },
+            "10": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.5
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.5
+            }
+          }
+        },
+        {
+          "question_id": "Q009",
+          "question": "How could trade restrictions affect Apple’s costs and supply chain in its FY2025 filing?",
+          "answerability": "answerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.1980727999471128,
+          "retrieved": [
+            {
+              "chunk_id": "e1f4058f-3776-52d4-ba7b-326ea4be32bd",
+              "score": 0.8267935,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                8
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "45458015-48cb-5668-b11a-0e2a59b42ae0",
+              "score": 0.81944066,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                8
+              ],
+              "embedding_token_count": 433
+            },
+            {
+              "chunk_id": "2cf76a38-b02d-5e9d-8771-9ffc07d2de2f",
+              "score": 0.811814,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                8
+              ],
+              "embedding_token_count": 378
+            },
+            {
+              "chunk_id": "6c0b10d8-230c-513e-b1ed-9c20a21fdd0d",
+              "score": 0.79665434,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                18
+              ],
+              "embedding_token_count": 431
+            },
+            {
+              "chunk_id": "f6fec913-9789-5459-ab18-9f76347eb7aa",
+              "score": 0.7929638,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23,
+                24
+              ],
+              "embedding_token_count": 383
+            },
+            {
+              "chunk_id": "6a469e9a-db26-59c9-95fc-b738f4396e47",
+              "score": 0.79105794,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                18
+              ],
+              "embedding_token_count": 434
+            },
+            {
+              "chunk_id": "bb5abe78-00df-562a-8de5-dd0eac60cdd2",
+              "score": 0.7872821,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 362
+            },
+            {
+              "chunk_id": "5fe11275-fd81-5d8d-ad89-252a724370ee",
+              "score": 0.7835494,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                8
+              ],
+              "embedding_token_count": 427
+            },
+            {
+              "chunk_id": "c217186f-7b33-5878-bceb-fc4b394adc3d",
+              "score": 0.7790486,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                18,
+                19
+              ],
+              "embedding_token_count": 444
+            },
+            {
+              "chunk_id": "d3b206c6-6344-51fe-955c-da9e64ef1cd8",
+              "score": 0.7787552,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                7,
+                8
+              ],
+              "embedding_token_count": 441
+            },
+            {
+              "chunk_id": "fd635df3-e606-5897-b008-23e17fc133b5",
+              "score": 0.77709025,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                6,
+                7
+              ],
+              "embedding_token_count": 395
+            },
+            {
+              "chunk_id": "b64cf6ba-a5b5-5b38-b103-521580635160",
+              "score": 0.7745859,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                8
+              ],
+              "embedding_token_count": 376
+            },
+            {
+              "chunk_id": "6dd4515a-a39d-5a8d-8b1e-5f485677ea55",
+              "score": 0.7718214,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                42
+              ],
+              "embedding_token_count": 431
+            },
+            {
+              "chunk_id": "59e87f06-3086-556f-9388-0d479de9688a",
+              "score": 0.77119696,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                7,
+                8
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "e71fa962-4ab6-5f61-9d4b-a2b93b7f9ab8",
+              "score": 0.76976883,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                18,
+                19
+              ],
+              "embedding_token_count": 433
+            },
+            {
+              "chunk_id": "03ee604a-0970-5835-aaca-d8b028c1e52a",
+              "score": 0.76571476,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                7
+              ],
+              "embedding_token_count": 430
+            },
+            {
+              "chunk_id": "028d1593-810a-535e-8ff7-f90cb80e400e",
+              "score": 0.7655933,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                18
+              ],
+              "embedding_token_count": 420
+            },
+            {
+              "chunk_id": "c2ca1642-be6c-586e-96f4-13d2746622a4",
+              "score": 0.7643976,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                15
+              ],
+              "embedding_token_count": 412
+            },
+            {
+              "chunk_id": "60fb6a46-09e9-53d6-894b-a7b533a4f765",
+              "score": 0.76205766,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                40
+              ],
+              "embedding_token_count": 420
+            },
+            {
+              "chunk_id": "a7b25645-35a2-5df7-8c90-33ae7f62b222",
+              "score": 0.76012534,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                18
+              ],
+              "embedding_token_count": 447
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "5": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "Q010",
+          "question": "How many iPhones did Apple sell in FY2025?",
+          "answerability": "unanswerable",
+          "metadata_filter": null,
+          "latency_seconds": 0.200991400051862,
+          "retrieved": [
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.7454976,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "ea1e2fe9-68e2-56d4-8bc3-1dc11170b251",
+              "score": 0.7292159,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 411
+            },
+            {
+              "chunk_id": "4e74b3e9-8538-5976-9a7c-4c63959b07e7",
+              "score": 0.72907245,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                24,
+                25
+              ],
+              "embedding_token_count": 430
+            },
+            {
+              "chunk_id": "f6afd2a8-c74f-5eed-81d1-c03895d7d079",
+              "score": 0.725878,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                50,
+                51
+              ],
+              "embedding_token_count": 417
+            },
+            {
+              "chunk_id": "37f0fb4c-5c7d-5fc0-9b4e-cea3f37f40a1",
+              "score": 0.7255337,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 392
+            },
+            {
+              "chunk_id": "94c789a2-f65b-566b-9164-e23199f764d2",
+              "score": 0.7218948,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 311
+            },
+            {
+              "chunk_id": "3af30888-e215-5760-894e-707c33e777f1",
+              "score": 0.7191156,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                21
+              ],
+              "embedding_token_count": 416
+            },
+            {
+              "chunk_id": "6662bfd6-0951-500c-90ab-bd3b61eb6b89",
+              "score": 0.71280885,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 406
+            },
+            {
+              "chunk_id": "c4f3dcb5-2001-5bba-ad43-8793d6b2c2cb",
+              "score": 0.7099408,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                38
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "9b5fae7b-0d26-5bc8-9ee0-5d2d9eec26e7",
+              "score": 0.7098658,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "e4a3faf0-a6a8-5cbe-8167-35a9756240f6",
+              "score": 0.7084427,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 408
+            },
+            {
+              "chunk_id": "88dbe3d5-f9d8-586d-acd7-7836fb072415",
+              "score": 0.70712227,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                20,
+                21
+              ],
+              "embedding_token_count": 428
+            },
+            {
+              "chunk_id": "adb0eb16-7fbb-5d52-9b62-a12c120dfc75",
+              "score": 0.70447004,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 435
+            },
+            {
+              "chunk_id": "1091a3f6-1752-51e6-86fe-d3197ec33a8a",
+              "score": 0.7018865,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 414
+            },
+            {
+              "chunk_id": "413efdb2-fe0b-530f-94f8-d5b67e79c5db",
+              "score": 0.7005885,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 315
+            },
+            {
+              "chunk_id": "17868a77-40e9-538d-9bca-3eb32f94e95d",
+              "score": 0.70019674,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "0d683496-fc23-598c-957f-9ce01b9c3c04",
+              "score": 0.6996275,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 462
+            },
+            {
+              "chunk_id": "99afe77b-3a74-50d4-997b-35f434ccf02a",
+              "score": 0.69777316,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                20
+              ],
+              "embedding_token_count": 401
+            },
+            {
+              "chunk_id": "f3a1907c-f794-5414-9a8e-17deca5dd92f",
+              "score": 0.69712573,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "3e84d714-2b3f-5008-b7d4-584f821a7265",
+              "score": 0.6968566,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 402
+            }
+          ],
+          "metrics": {}
+        }
+      ]
+    },
+    "E02": {
+      "summary": {
+        "question_count": 10,
+        "answerable_count": 9,
+        "metrics": {
+          "1": {
+            "evidence_recall": 0.1111111111111111,
+            "complete_evidence_rate": 0.1111111111111111,
+            "mrr": 0.3333333333333333
+          },
+          "3": {
+            "evidence_recall": 0.2222222222222222,
+            "complete_evidence_rate": 0.2222222222222222,
+            "mrr": 0.37037037037037035
+          },
+          "5": {
+            "evidence_recall": 0.4444444444444444,
+            "complete_evidence_rate": 0.4444444444444444,
+            "mrr": 0.3925925925925926
+          },
+          "10": {
+            "evidence_recall": 0.7777777777777778,
+            "complete_evidence_rate": 0.7777777777777778,
+            "mrr": 0.42698412698412697
+          },
+          "20": {
+            "evidence_recall": 0.8888888888888888,
+            "complete_evidence_rate": 0.8888888888888888,
+            "mrr": 0.43392857142857144
+          }
+        },
+        "latency_seconds": {
+          "median": 0.20045004971325397,
+          "p95": 0.2216995000839233
+        }
+      },
+      "questions": [
+        {
+          "question_id": "Q001",
+          "question": "How much revenue did Apple earn in FY2022?",
+          "answerability": "answerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2022,
+                    2023,
+                    2024,
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.1980466996319592,
+          "retrieved": [
+            {
+              "chunk_id": "1091a3f6-1752-51e6-86fe-d3197ec33a8a",
+              "score": 0.7640548,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 414
+            },
+            {
+              "chunk_id": "c4f3dcb5-2001-5bba-ad43-8793d6b2c2cb",
+              "score": 0.7522762,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                38
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "413efdb2-fe0b-530f-94f8-d5b67e79c5db",
+              "score": 0.74697924,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 315
+            },
+            {
+              "chunk_id": "d5ab112d-3174-5eb2-8d1d-b6eaf7c42c95",
+              "score": 0.74595225,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                37,
+                38
+              ],
+              "embedding_token_count": 283
+            },
+            {
+              "chunk_id": "9837d6ea-7411-525f-a2c8-5f454d8ac13d",
+              "score": 0.74568856,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "94c789a2-f65b-566b-9164-e23199f764d2",
+              "score": 0.7443397,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 311
+            },
+            {
+              "chunk_id": "e9c9cadc-4fe5-5eef-8d69-708612f4ad09",
+              "score": 0.7352731,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 478
+            },
+            {
+              "chunk_id": "8c3fce2d-6ed0-5590-9c71-93b8c967cad0",
+              "score": 0.73504424,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 436
+            },
+            {
+              "chunk_id": "1cec7a1c-71df-5391-88e2-00ac5864cf3e",
+              "score": 0.7319807,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 173
+            },
+            {
+              "chunk_id": "14aa8372-3ec9-5708-99c2-2bf5b3f623b3",
+              "score": 0.7318151,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 181
+            },
+            {
+              "chunk_id": "c4cb072f-f7e4-5203-9b4e-0301d8d5d2d6",
+              "score": 0.7303332,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 485
+            },
+            {
+              "chunk_id": "9b5fae7b-0d26-5bc8-9ee0-5d2d9eec26e7",
+              "score": 0.7296535,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "adb0eb16-7fbb-5d52-9b62-a12c120dfc75",
+              "score": 0.7284918,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 435
+            },
+            {
+              "chunk_id": "8d6bd81e-8396-5eee-b902-539bc972563c",
+              "score": 0.728346,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                30
+              ],
+              "embedding_token_count": 436
+            },
+            {
+              "chunk_id": "7791aade-9b92-5c77-ab9c-45025974afe9",
+              "score": 0.72730434,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 446
+            },
+            {
+              "chunk_id": "6e064638-eb7e-5b9f-a5c9-67c9b7000d12",
+              "score": 0.7266651,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34,
+                35
+              ],
+              "embedding_token_count": 484
+            },
+            {
+              "chunk_id": "4f6c1437-d64a-5970-9bcf-9c78cc1532c2",
+              "score": 0.724448,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                41,
+                42
+              ],
+              "embedding_token_count": 452
+            },
+            {
+              "chunk_id": "dfdfd996-d054-5a26-9f72-c23cb401631c",
+              "score": 0.7242715,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 188
+            },
+            {
+              "chunk_id": "afdbf6b6-7caa-564b-9796-de4ef92d9b7c",
+              "score": 0.72194105,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                32
+              ],
+              "embedding_token_count": 388
+            },
+            {
+              "chunk_id": "8e78614a-f4b2-5cbe-8e5d-037dbea7c05b",
+              "score": 0.7210939,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 423
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.2
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.2
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.2
+            }
+          }
+        },
+        {
+          "question_id": "Q002",
+          "question": "What were Apple’s total assets at the end of FY2024?",
+          "answerability": "answerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2024,
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.20094709983095527,
+          "retrieved": [
+            {
+              "chunk_id": "339312cf-a2f1-58b0-be59-31c7f904ab50",
+              "score": 0.7978847,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                41,
+                42
+              ],
+              "embedding_token_count": 401
+            },
+            {
+              "chunk_id": "f6afd2a8-c74f-5eed-81d1-c03895d7d079",
+              "score": 0.7958412,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                50,
+                51
+              ],
+              "embedding_token_count": 417
+            },
+            {
+              "chunk_id": "5d06b4c9-20f9-5430-bc87-17428890ac4d",
+              "score": 0.7947593,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                43
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "fecf19b7-c652-5a91-9736-edb5760603dd",
+              "score": 0.7947585,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                43
+              ],
+              "embedding_token_count": 447
+            },
+            {
+              "chunk_id": "1aae81c6-c43a-5ff4-aae4-92733c5c78b5",
+              "score": 0.7895812,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                41
+              ],
+              "embedding_token_count": 277
+            },
+            {
+              "chunk_id": "e9c9cadc-4fe5-5eef-8d69-708612f4ad09",
+              "score": 0.78917557,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 478
+            },
+            {
+              "chunk_id": "233ba2cb-5c47-5dd4-bce6-e3623787b072",
+              "score": 0.7886845,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 461
+            },
+            {
+              "chunk_id": "17ab544e-c37f-5d6a-be2d-6ac1cefd488b",
+              "score": 0.78665096,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49,
+                50
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "0d683496-fc23-598c-957f-9ce01b9c3c04",
+              "score": 0.784785,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 462
+            },
+            {
+              "chunk_id": "5d55e170-73fb-50c3-9137-0d129f5f2b78",
+              "score": 0.7838892,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                41
+              ],
+              "embedding_token_count": 444
+            },
+            {
+              "chunk_id": "45b66691-e12f-5fff-a16e-e5cc0d66c685",
+              "score": 0.7768991,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 449
+            },
+            {
+              "chunk_id": "6ef63f84-c1d8-5c72-ae89-fb0ef3752359",
+              "score": 0.77399063,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 447
+            },
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.77361107,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "8c3fce2d-6ed0-5590-9c71-93b8c967cad0",
+              "score": 0.77318937,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 436
+            },
+            {
+              "chunk_id": "adb0eb16-7fbb-5d52-9b62-a12c120dfc75",
+              "score": 0.76826084,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 435
+            },
+            {
+              "chunk_id": "ef99310d-9f77-5c71-8568-7fe802a0ddf8",
+              "score": 0.7670983,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                32
+              ],
+              "embedding_token_count": 403
+            },
+            {
+              "chunk_id": "0e8addab-14af-5097-b840-607da12be42d",
+              "score": 0.76681465,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 247
+            },
+            {
+              "chunk_id": "a95fe9a5-34a3-5d46-a0b3-7a6fe46e02ef",
+              "score": 0.7654475,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 244
+            },
+            {
+              "chunk_id": "d0dda3f7-50e0-502c-be93-79eb94784952",
+              "score": 0.7653303,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 444
+            },
+            {
+              "chunk_id": "bbce2856-b98a-51e2-a2f7-0cebe37d175f",
+              "score": 0.7642481,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 351
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.14285714285714285
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.14285714285714285
+            }
+          }
+        },
+        {
+          "question_id": "Q003",
+          "question": "Which Mac laptops did Apple offer in FY2022?",
+          "answerability": "answerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2022,
+                    2023,
+                    2024,
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.19653439987450838,
+          "retrieved": [
+            {
+              "chunk_id": "37f0fb4c-5c7d-5fc0-9b4e-cea3f37f40a1",
+              "score": 0.6712787,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 392
+            },
+            {
+              "chunk_id": "46265095-66ec-54c9-8088-eb9cdcb51310",
+              "score": 0.6680246,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 387
+            },
+            {
+              "chunk_id": "b18d535b-a54d-5faa-88e0-166c3fcbdfc1",
+              "score": 0.66722524,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 286
+            },
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.6667266,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "1091a3f6-1752-51e6-86fe-d3197ec33a8a",
+              "score": 0.6454439,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 414
+            },
+            {
+              "chunk_id": "9b5fae7b-0d26-5bc8-9ee0-5d2d9eec26e7",
+              "score": 0.6395668,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "6662bfd6-0951-500c-90ab-bd3b61eb6b89",
+              "score": 0.6337377,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 406
+            },
+            {
+              "chunk_id": "7ebe2d39-a0bb-55a2-b00f-1721523403b3",
+              "score": 0.63138604,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "f3a1907c-f794-5414-9a8e-17deca5dd92f",
+              "score": 0.6306305,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "14aff835-8932-51df-ad1d-6154366c81d0",
+              "score": 0.630561,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23,
+                24
+              ],
+              "embedding_token_count": 380
+            },
+            {
+              "chunk_id": "f1249268-aa41-5e60-a681-3ad274dec2b7",
+              "score": 0.6298504,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "3e84d714-2b3f-5008-b7d4-584f821a7265",
+              "score": 0.62944144,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 402
+            },
+            {
+              "chunk_id": "ea1e2fe9-68e2-56d4-8bc3-1dc11170b251",
+              "score": 0.62909544,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 411
+            },
+            {
+              "chunk_id": "65d814be-93b4-51ce-9a3e-822e5f44001f",
+              "score": 0.62511814,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "40613a6d-5627-5b9e-9f50-b25f7eba776e",
+              "score": 0.6245707,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 428
+            },
+            {
+              "chunk_id": "bc6f338a-3ca0-5c66-9184-ad76ae5c2144",
+              "score": 0.6198342,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 405
+            },
+            {
+              "chunk_id": "9955643c-ed1b-5f58-b0ce-e3dfe151133d",
+              "score": 0.6140375,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 410
+            },
+            {
+              "chunk_id": "4e74b3e9-8538-5976-9a7c-4c63959b07e7",
+              "score": 0.61136055,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                24,
+                25
+              ],
+              "embedding_token_count": 430
+            },
+            {
+              "chunk_id": "3e0a3b47-8f15-535f-aff3-965f7d3de875",
+              "score": 0.60780454,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                59
+              ],
+              "embedding_token_count": 433
+            },
+            {
+              "chunk_id": "413efdb2-fe0b-530f-94f8-d5b67e79c5db",
+              "score": 0.6052779,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 315
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.0625
+            }
+          }
+        },
+        {
+          "question_id": "Q004",
+          "question": "What were Apple’s geographic business segments in FY2023?",
+          "answerability": "answerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2023,
+                    2024,
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.19681139988824725,
+          "retrieved": [
+            {
+              "chunk_id": "3f53b85a-d945-586a-9bac-a67d2f7bb5aa",
+              "score": 0.7349209,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                4,
+                5
+              ],
+              "embedding_token_count": 419
+            },
+            {
+              "chunk_id": "31976a40-97cd-59d0-829d-fc8c24fb3b7d",
+              "score": 0.73206055,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                4,
+                5
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "468041a0-3340-538e-9f6a-32448fe8f07a",
+              "score": 0.72675,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 410
+            },
+            {
+              "chunk_id": "b5987301-5353-57e3-90e5-96054cc75da0",
+              "score": 0.72411346,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                4,
+                5
+              ],
+              "embedding_token_count": 411
+            },
+            {
+              "chunk_id": "40613a6d-5627-5b9e-9f50-b25f7eba776e",
+              "score": 0.71496695,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 428
+            },
+            {
+              "chunk_id": "7ebe2d39-a0bb-55a2-b00f-1721523403b3",
+              "score": 0.71439755,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "b18d535b-a54d-5faa-88e0-166c3fcbdfc1",
+              "score": 0.7089799,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 286
+            },
+            {
+              "chunk_id": "8d38f6af-b599-5a2d-88a7-a66b5350c8e0",
+              "score": 0.7061405,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                48,
+                49
+              ],
+              "embedding_token_count": 393
+            },
+            {
+              "chunk_id": "e4a3faf0-a6a8-5cbe-8167-35a9756240f6",
+              "score": 0.70575565,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 408
+            },
+            {
+              "chunk_id": "a1b50ea3-9d12-5b74-9797-c7728dc9208f",
+              "score": 0.6975013,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                48,
+                49
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "3172e44e-ba0a-5b05-916a-b022d87f0025",
+              "score": 0.69744456,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                48
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "f1249268-aa41-5e60-a681-3ad274dec2b7",
+              "score": 0.6965896,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "65d814be-93b4-51ce-9a3e-822e5f44001f",
+              "score": 0.69493514,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "9955643c-ed1b-5f58-b0ce-e3dfe151133d",
+              "score": 0.69475406,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 410
+            },
+            {
+              "chunk_id": "413efdb2-fe0b-530f-94f8-d5b67e79c5db",
+              "score": 0.6888264,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 315
+            },
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.68772924,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.6871318,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "37f0fb4c-5c7d-5fc0-9b4e-cea3f37f40a1",
+              "score": 0.68454385,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 392
+            },
+            {
+              "chunk_id": "ea1e2fe9-68e2-56d4-8bc3-1dc11170b251",
+              "score": 0.68438315,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 411
+            },
+            {
+              "chunk_id": "e1208103-cf74-57a6-b5f0-6648ff5bc54b",
+              "score": 0.6824833,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                57
+              ],
+              "embedding_token_count": 388
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.3333333333333333
+            },
+            "5": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.3333333333333333
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.3333333333333333
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "question_id": "Q005",
+          "question": "How did Apple’s net income compare in FY2022 and FY2023?",
+          "answerability": "answerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2022,
+                    2023,
+                    2024,
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.20248730015009642,
+          "retrieved": [
+            {
+              "chunk_id": "f3a1907c-f794-5414-9a8e-17deca5dd92f",
+              "score": 0.7367282,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "8e78614a-f4b2-5cbe-8e5d-037dbea7c05b",
+              "score": 0.7320452,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "ea1e2fe9-68e2-56d4-8bc3-1dc11170b251",
+              "score": 0.72812665,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 411
+            },
+            {
+              "chunk_id": "4f6c1437-d64a-5970-9bcf-9c78cc1532c2",
+              "score": 0.7235154,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                41,
+                42
+              ],
+              "embedding_token_count": 452
+            },
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.72320193,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "e9c9cadc-4fe5-5eef-8d69-708612f4ad09",
+              "score": 0.72296375,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 478
+            },
+            {
+              "chunk_id": "413efdb2-fe0b-530f-94f8-d5b67e79c5db",
+              "score": 0.72095764,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 315
+            },
+            {
+              "chunk_id": "8c042604-c59c-5399-b39e-45daf27fb79c",
+              "score": 0.7206721,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23,
+                24
+              ],
+              "embedding_token_count": 432
+            },
+            {
+              "chunk_id": "e4a3faf0-a6a8-5cbe-8167-35a9756240f6",
+              "score": 0.7205437,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 408
+            },
+            {
+              "chunk_id": "37f0fb4c-5c7d-5fc0-9b4e-cea3f37f40a1",
+              "score": 0.72009444,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 392
+            },
+            {
+              "chunk_id": "46265095-66ec-54c9-8088-eb9cdcb51310",
+              "score": 0.7184279,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 387
+            },
+            {
+              "chunk_id": "dd93361b-ad4c-5927-ba14-1163d0ae2df2",
+              "score": 0.715214,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                26,
+                27
+              ],
+              "embedding_token_count": 376
+            },
+            {
+              "chunk_id": "b1e1adf4-17cd-5574-ac72-0d4c02ce40ff",
+              "score": 0.7125397,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                42
+              ],
+              "embedding_token_count": 332
+            },
+            {
+              "chunk_id": "6e064638-eb7e-5b9f-a5c9-67c9b7000d12",
+              "score": 0.7124706,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34,
+                35
+              ],
+              "embedding_token_count": 484
+            },
+            {
+              "chunk_id": "730264d2-0d5e-5af2-82e5-e6bb09ebe1eb",
+              "score": 0.7120891,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 415
+            },
+            {
+              "chunk_id": "6597da26-a1ce-5fbb-bde0-3917304e9ee2",
+              "score": 0.7114381,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                21,
+                22
+              ],
+              "embedding_token_count": 368
+            },
+            {
+              "chunk_id": "3e84d714-2b3f-5008-b7d4-584f821a7265",
+              "score": 0.7096823,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 402
+            },
+            {
+              "chunk_id": "9b5fae7b-0d26-5bc8-9ee0-5d2d9eec26e7",
+              "score": 0.70679,
+              "ticker": "AAPL",
+              "fiscal_year": 2022,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 386
+            },
+            {
+              "chunk_id": "19427ce0-5ac3-5e84-8905-4e7128be3331",
+              "score": 0.7066386,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "112ef873-fc65-51d5-bb08-454be1357133",
+              "score": 0.7066129,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                22,
+                23
+              ],
+              "embedding_token_count": 370
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "20": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "Q006",
+          "question": "How did Apple’s operating cash flow compare in FY2023 and FY2024?",
+          "answerability": "answerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2023,
+                    2024,
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.19943909998983145,
+          "retrieved": [
+            {
+              "chunk_id": "e9c9cadc-4fe5-5eef-8d69-708612f4ad09",
+              "score": 0.75642055,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 478
+            },
+            {
+              "chunk_id": "6e064638-eb7e-5b9f-a5c9-67c9b7000d12",
+              "score": 0.740607,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34,
+                35
+              ],
+              "embedding_token_count": 484
+            },
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.7347912,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "37f0fb4c-5c7d-5fc0-9b4e-cea3f37f40a1",
+              "score": 0.7304272,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 392
+            },
+            {
+              "chunk_id": "d6be55e8-95f5-59e6-9506-73ad62ca672f",
+              "score": 0.726714,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                34
+              ],
+              "embedding_token_count": 442
+            },
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.725715,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "f3a1907c-f794-5414-9a8e-17deca5dd92f",
+              "score": 0.7223985,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                22
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "45b66691-e12f-5fff-a16e-e5cc0d66c685",
+              "score": 0.7223886,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 449
+            },
+            {
+              "chunk_id": "6ef63f84-c1d8-5c72-ae89-fb0ef3752359",
+              "score": 0.7202034,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 447
+            },
+            {
+              "chunk_id": "bbce2856-b98a-51e2-a2f7-0cebe37d175f",
+              "score": 0.7127316,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 351
+            },
+            {
+              "chunk_id": "8c042604-c59c-5399-b39e-45daf27fb79c",
+              "score": 0.70690954,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                23,
+                24
+              ],
+              "embedding_token_count": 432
+            },
+            {
+              "chunk_id": "41e0b7ea-beea-56df-928c-210f7560cb22",
+              "score": 0.70412093,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                36,
+                37
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "8f59749a-2570-5b0a-8e6c-4e6261cadac3",
+              "score": 0.701495,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 432
+            },
+            {
+              "chunk_id": "d0dda3f7-50e0-502c-be93-79eb94784952",
+              "score": 0.70125926,
+              "ticker": "AAPL",
+              "fiscal_year": 2024,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 444
+            },
+            {
+              "chunk_id": "e4a3faf0-a6a8-5cbe-8167-35a9756240f6",
+              "score": 0.6999047,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 408
+            },
+            {
+              "chunk_id": "921c4b0e-1088-5e02-b7f8-1dd6fcd21c70",
+              "score": 0.69530845,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 388
+            },
+            {
+              "chunk_id": "d96d929d-510a-5c75-aa66-7e3afb7b6d6e",
+              "score": 0.6949933,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 428
+            },
+            {
+              "chunk_id": "8d6bd81e-8396-5eee-b902-539bc972563c",
+              "score": 0.6930109,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                30
+              ],
+              "embedding_token_count": 436
+            },
+            {
+              "chunk_id": "d80ef85e-94c4-5cab-80c4-9ae51fe1703c",
+              "score": 0.6917796,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                50,
+                51
+              ],
+              "embedding_token_count": 416
+            },
+            {
+              "chunk_id": "fd1d95fa-aa3b-5d7f-b4e2-22321936b938",
+              "score": 0.6915493,
+              "ticker": "AAPL",
+              "fiscal_year": 2023,
+              "pages": [
+                25
+              ],
+              "embedding_token_count": 384
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 1.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 1.0
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "Q007",
+          "question": "What percentage of Apple’s FY2025 revenue came from services?",
+          "answerability": "answerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.20468250010162592,
+          "retrieved": [
+            {
+              "chunk_id": "6662bfd6-0951-500c-90ab-bd3b61eb6b89",
+              "score": 0.77215147,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 406
+            },
+            {
+              "chunk_id": "c4f3dcb5-2001-5bba-ad43-8793d6b2c2cb",
+              "score": 0.74729407,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                38
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "921c4b0e-1088-5e02-b7f8-1dd6fcd21c70",
+              "score": 0.7387712,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 388
+            },
+            {
+              "chunk_id": "94c789a2-f65b-566b-9164-e23199f764d2",
+              "score": 0.7322359,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 311
+            },
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.72152895,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "adb0eb16-7fbb-5d52-9b62-a12c120dfc75",
+              "score": 0.72011733,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 435
+            },
+            {
+              "chunk_id": "5243603d-6d98-57d9-9b38-b73f50a4acb6",
+              "score": 0.71528697,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 200
+            },
+            {
+              "chunk_id": "19427ce0-5ac3-5e84-8905-4e7128be3331",
+              "score": 0.7082597,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "40613a6d-5627-5b9e-9f50-b25f7eba776e",
+              "score": 0.7078123,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3,
+                4
+              ],
+              "embedding_token_count": 428
+            },
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.70672953,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "0d683496-fc23-598c-957f-9ce01b9c3c04",
+              "score": 0.70653725,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 462
+            },
+            {
+              "chunk_id": "6515282a-1a1e-55f2-8ce4-99bf5ea7cd40",
+              "score": 0.6981758,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 189
+            },
+            {
+              "chunk_id": "f6afd2a8-c74f-5eed-81d1-c03895d7d079",
+              "score": 0.696467,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                50,
+                51
+              ],
+              "embedding_token_count": 417
+            },
+            {
+              "chunk_id": "bb444a65-2388-57b5-8104-9a46748cd3c4",
+              "score": 0.69560766,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                36,
+                37
+              ],
+              "embedding_token_count": 437
+            },
+            {
+              "chunk_id": "339312cf-a2f1-58b0-be59-31c7f904ab50",
+              "score": 0.69461966,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                41,
+                42
+              ],
+              "embedding_token_count": 401
+            },
+            {
+              "chunk_id": "5a4cd802-91df-5c5b-89bf-2ade723fbcf1",
+              "score": 0.6943017,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                45,
+                46
+              ],
+              "embedding_token_count": 401
+            },
+            {
+              "chunk_id": "6ef63f84-c1d8-5c72-ae89-fb0ef3752359",
+              "score": 0.69396275,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 447
+            },
+            {
+              "chunk_id": "2562a0e1-0cc9-5190-bea8-28c2c9094bc9",
+              "score": 0.69315016,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                45
+              ],
+              "embedding_token_count": 416
+            },
+            {
+              "chunk_id": "65d814be-93b4-51ce-9a3e-822e5f44001f",
+              "score": 0.6912621,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "695fafb5-8718-5b43-a02f-5f248358f0b1",
+              "score": 0.6895046,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 502
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "5": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 0.0
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.16666666666666666
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 0.16666666666666666
+            }
+          }
+        },
+        {
+          "question_id": "Q008",
+          "question": "What was Apple’s free cash flow in FY2025, using operating cash flow minus capital expenditure?",
+          "answerability": "answerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.2356225000694394,
+          "retrieved": [
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.7568512,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "6ef63f84-c1d8-5c72-ae89-fb0ef3752359",
+              "score": 0.7506242,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 447
+            },
+            {
+              "chunk_id": "8f59749a-2570-5b0a-8e6c-4e6261cadac3",
+              "score": 0.7379268,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 432
+            },
+            {
+              "chunk_id": "c5ae1270-01c3-5c8d-8f4b-48b9f2d9329d",
+              "score": 0.7318845,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                44
+              ],
+              "embedding_token_count": 346
+            },
+            {
+              "chunk_id": "695fafb5-8718-5b43-a02f-5f248358f0b1",
+              "score": 0.7242038,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35
+              ],
+              "embedding_token_count": 502
+            },
+            {
+              "chunk_id": "19427ce0-5ac3-5e84-8905-4e7128be3331",
+              "score": 0.72241485,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "c0df1ce0-f434-5b5c-9ff9-30568b01e231",
+              "score": 0.72142845,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                27,
+                28
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "028f7a5f-11da-5527-9565-4ce94f8a4437",
+              "score": 0.7128099,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 462
+            },
+            {
+              "chunk_id": "5a4cd802-91df-5c5b-89bf-2ade723fbcf1",
+              "score": 0.71044934,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                45,
+                46
+              ],
+              "embedding_token_count": 401
+            },
+            {
+              "chunk_id": "0d683496-fc23-598c-957f-9ce01b9c3c04",
+              "score": 0.707736,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 462
+            },
+            {
+              "chunk_id": "adb0eb16-7fbb-5d52-9b62-a12c120dfc75",
+              "score": 0.7066071,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 435
+            },
+            {
+              "chunk_id": "bb444a65-2388-57b5-8104-9a46748cd3c4",
+              "score": 0.7063148,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                36,
+                37
+              ],
+              "embedding_token_count": 437
+            },
+            {
+              "chunk_id": "52e5ceaf-f5c0-57df-ae2f-69dbe071dcc2",
+              "score": 0.70403594,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 439
+            },
+            {
+              "chunk_id": "6515282a-1a1e-55f2-8ce4-99bf5ea7cd40",
+              "score": 0.7001331,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 189
+            },
+            {
+              "chunk_id": "cffae9e4-56ce-5ff5-bd5f-5c0fef1cbdd3",
+              "score": 0.69989467,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                40
+              ],
+              "embedding_token_count": 366
+            },
+            {
+              "chunk_id": "ca880ed0-dd03-5716-b9d3-5bc3527850fa",
+              "score": 0.6987641,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                46
+              ],
+              "embedding_token_count": 428
+            },
+            {
+              "chunk_id": "5d06b4c9-20f9-5430-bc87-17428890ac4d",
+              "score": 0.6969422,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                43
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "339312cf-a2f1-58b0-be59-31c7f904ab50",
+              "score": 0.6968255,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                41,
+                42
+              ],
+              "embedding_token_count": 401
+            },
+            {
+              "chunk_id": "921c4b0e-1088-5e02-b7f8-1dd6fcd21c70",
+              "score": 0.6961335,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                26
+              ],
+              "embedding_token_count": 388
+            },
+            {
+              "chunk_id": "02ffa785-6910-5008-965b-e444da9cbdf8",
+              "score": 0.69590294,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                40,
+                41
+              ],
+              "embedding_token_count": 400
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "evidence_recall": 0.0,
+              "complete_evidence": false,
+              "reciprocal_rank": 1.0
+            },
+            "5": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "Q009",
+          "question": "How could trade restrictions affect Apple’s costs and supply chain in its FY2025 filing?",
+          "answerability": "answerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.20156889967620373,
+          "retrieved": [
+            {
+              "chunk_id": "e1f4058f-3776-52d4-ba7b-326ea4be32bd",
+              "score": 0.8267935,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                8
+              ],
+              "embedding_token_count": 429
+            },
+            {
+              "chunk_id": "f6fec913-9789-5459-ab18-9f76347eb7aa",
+              "score": 0.7929638,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23,
+                24
+              ],
+              "embedding_token_count": 383
+            },
+            {
+              "chunk_id": "6a469e9a-db26-59c9-95fc-b738f4396e47",
+              "score": 0.79105794,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                18
+              ],
+              "embedding_token_count": 434
+            },
+            {
+              "chunk_id": "bb5abe78-00df-562a-8de5-dd0eac60cdd2",
+              "score": 0.7872821,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                24
+              ],
+              "embedding_token_count": 362
+            },
+            {
+              "chunk_id": "d3b206c6-6344-51fe-955c-da9e64ef1cd8",
+              "score": 0.7787552,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                7,
+                8
+              ],
+              "embedding_token_count": 441
+            },
+            {
+              "chunk_id": "fd635df3-e606-5897-b008-23e17fc133b5",
+              "score": 0.77709025,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                6,
+                7
+              ],
+              "embedding_token_count": 395
+            },
+            {
+              "chunk_id": "028d1593-810a-535e-8ff7-f90cb80e400e",
+              "score": 0.7655933,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                18
+              ],
+              "embedding_token_count": 420
+            },
+            {
+              "chunk_id": "9f494b8c-cc02-53f8-8f87-3c22e40f943b",
+              "score": 0.75636774,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                48
+              ],
+              "embedding_token_count": 374
+            },
+            {
+              "chunk_id": "7bd61840-3b83-5544-adfb-dfba7a138d38",
+              "score": 0.7547469,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                17
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "9af5e753-614f-5039-8374-9e2c363038ee",
+              "score": 0.7542468,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                15
+              ],
+              "embedding_token_count": 394
+            },
+            {
+              "chunk_id": "57349e8f-9ba3-5d29-9d02-b82c184ec245",
+              "score": 0.7534907,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                14
+              ],
+              "embedding_token_count": 442
+            },
+            {
+              "chunk_id": "a2510ac9-349c-5319-a7a2-a575550ac2f6",
+              "score": 0.75347245,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                15,
+                16
+              ],
+              "embedding_token_count": 436
+            },
+            {
+              "chunk_id": "8f59749a-2570-5b0a-8e6c-4e6261cadac3",
+              "score": 0.75230145,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                39
+              ],
+              "embedding_token_count": 432
+            },
+            {
+              "chunk_id": "19427ce0-5ac3-5e84-8905-4e7128be3331",
+              "score": 0.7499652,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                27
+              ],
+              "embedding_token_count": 404
+            },
+            {
+              "chunk_id": "9a2e7bfb-1d87-5c39-b889-771e38ce1cc3",
+              "score": 0.74932015,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                10
+              ],
+              "embedding_token_count": 417
+            },
+            {
+              "chunk_id": "4d4f6b18-d997-5c16-83ef-f9838974dbd7",
+              "score": 0.7486865,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                58
+              ],
+              "embedding_token_count": 449
+            },
+            {
+              "chunk_id": "5857df08-04ab-5cd8-897e-a36b0e207718",
+              "score": 0.74646044,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                58
+              ],
+              "embedding_token_count": 452
+            },
+            {
+              "chunk_id": "99fd1932-49b5-57e4-b491-d13c6d2c1e87",
+              "score": 0.7459823,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                2
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "8650d481-54b2-5e05-ae9a-73429a76e4c7",
+              "score": 0.7455714,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                13
+              ],
+              "embedding_token_count": 438
+            },
+            {
+              "chunk_id": "c59c0697-1beb-5ade-bce2-35965e563354",
+              "score": 0.7453836,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                16
+              ],
+              "embedding_token_count": 415
+            }
+          ],
+          "metrics": {
+            "1": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "3": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "5": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "10": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            },
+            "20": {
+              "evidence_recall": 1.0,
+              "complete_evidence": true,
+              "reciprocal_rank": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "Q010",
+          "question": "How many iPhones did Apple sell in FY2025?",
+          "answerability": "unanswerable",
+          "metadata_filter": {
+            "should": null,
+            "min_should": null,
+            "must": [
+              {
+                "key": "metadata.ticker",
+                "match": {
+                  "value": "AAPL"
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              },
+              {
+                "key": "metadata.fiscal_year",
+                "match": {
+                  "any": [
+                    2025
+                  ]
+                },
+                "range": null,
+                "geo_bounding_box": null,
+                "geo_radius": null,
+                "geo_polygon": null,
+                "values_count": null,
+                "is_empty": null,
+                "is_null": null
+              }
+            ],
+            "must_not": null
+          },
+          "latency_seconds": 0.19995299959555268,
+          "retrieved": [
+            {
+              "chunk_id": "dcc9d7c3-9fff-53cd-ac5b-63186c98989f",
+              "score": 0.7454976,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                23
+              ],
+              "embedding_token_count": 352
+            },
+            {
+              "chunk_id": "4e74b3e9-8538-5976-9a7c-4c63959b07e7",
+              "score": 0.72907245,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                24,
+                25
+              ],
+              "embedding_token_count": 430
+            },
+            {
+              "chunk_id": "f6afd2a8-c74f-5eed-81d1-c03895d7d079",
+              "score": 0.725878,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                50,
+                51
+              ],
+              "embedding_token_count": 417
+            },
+            {
+              "chunk_id": "94c789a2-f65b-566b-9164-e23199f764d2",
+              "score": 0.7218948,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                49
+              ],
+              "embedding_token_count": 311
+            },
+            {
+              "chunk_id": "3af30888-e215-5760-894e-707c33e777f1",
+              "score": 0.7191156,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                21
+              ],
+              "embedding_token_count": 416
+            },
+            {
+              "chunk_id": "6662bfd6-0951-500c-90ab-bd3b61eb6b89",
+              "score": 0.71280885,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                25,
+                26
+              ],
+              "embedding_token_count": 406
+            },
+            {
+              "chunk_id": "c4f3dcb5-2001-5bba-ad43-8793d6b2c2cb",
+              "score": 0.7099408,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                38
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "adb0eb16-7fbb-5d52-9b62-a12c120dfc75",
+              "score": 0.70447004,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 435
+            },
+            {
+              "chunk_id": "0d683496-fc23-598c-957f-9ce01b9c3c04",
+              "score": 0.6996275,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                33
+              ],
+              "embedding_token_count": 462
+            },
+            {
+              "chunk_id": "7bbe3932-59cc-5d5a-b292-7238440ddae2",
+              "score": 0.69531476,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                57
+              ],
+              "embedding_token_count": 425
+            },
+            {
+              "chunk_id": "6515282a-1a1e-55f2-8ce4-99bf5ea7cd40",
+              "score": 0.6940477,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                31
+              ],
+              "embedding_token_count": 189
+            },
+            {
+              "chunk_id": "d119284d-af53-5cb4-b2fa-4bf62e455754",
+              "score": 0.6934906,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                57
+              ],
+              "embedding_token_count": 161
+            },
+            {
+              "chunk_id": "65d814be-93b4-51ce-9a3e-822e5f44001f",
+              "score": 0.6934581,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                3
+              ],
+              "embedding_token_count": 426
+            },
+            {
+              "chunk_id": "a0681d18-317a-5330-9cbc-ffca56eb6a97",
+              "score": 0.6892706,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                57
+              ],
+              "embedding_token_count": 423
+            },
+            {
+              "chunk_id": "95fa4134-6687-5615-bfba-dc6b28f6852e",
+              "score": 0.6882098,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                35,
+                36
+              ],
+              "embedding_token_count": 451
+            },
+            {
+              "chunk_id": "339312cf-a2f1-58b0-be59-31c7f904ab50",
+              "score": 0.6869755,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                41,
+                42
+              ],
+              "embedding_token_count": 401
+            },
+            {
+              "chunk_id": "1985fed2-8548-587c-bf39-948c21dd0888",
+              "score": 0.6868086,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                58
+              ],
+              "embedding_token_count": 420
+            },
+            {
+              "chunk_id": "dbd295d9-58ea-5da5-b32c-6f3d3b854165",
+              "score": 0.6861056,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                57
+              ],
+              "embedding_token_count": 389
+            },
+            {
+              "chunk_id": "17d78f7e-b481-5904-bac0-f5f2731282f1",
+              "score": 0.68606144,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                57
+              ],
+              "embedding_token_count": 427
+            },
+            {
+              "chunk_id": "c94d7988-c6c5-5e39-a132-767776084a86",
+              "score": 0.68605363,
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "pages": [
+                1
+              ],
+              "embedding_token_count": 372
+            }
+          ],
+          "metrics": {}
+        }
+      ]
+    }
+  }
+}
