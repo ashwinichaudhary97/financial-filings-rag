@@ -45,13 +45,20 @@ def validate_pages(pages: list[dict]) -> None:
             if not element_id or element_id in element_ids:
                 raise ValueError(f"Missing or duplicate element ID: {element_id}")
 
+            element_ids.add(element_id)
+
+            # SEC2MD may retain elements removed from canonical page text.
+            if start is None and end is None:
+                continue
+
+            if start is None or end is None:
+                raise ValueError(f"Incomplete offsets: {element_id}")
+
             if not 0 <= start < end <= len(content):
                 raise ValueError(f"Invalid offsets: {element_id}")
 
             if content[start:end] != element["content"]:
                 raise ValueError(f"Offset content mismatch: {element_id}")
-
-            element_ids.add(element_id)
 
 
 def store_document(

@@ -9,8 +9,19 @@ from sec2md import chunk_pages
 from sec2md.models import Page
 from tokenizers import Tokenizer
 
+from financial_filings_rag.element_alignment import (
+    prepare_chunking_pages,
+)
 from financial_filings_rag.evaluation import load_canonical_corpus
-from financial_filings_rag.table_context import render_chunk_pages
+from financial_filings_rag.table_context import (
+    group_rendered_pages,
+    render_chunk_blocks,
+    render_chunk_pages,
+)
+from financial_filings_rag.token_budget import (
+    OVERFLOW_POLICY_VERSION,
+    split_rendered_blocks,
+)
 
 
 def load_chunking_config(config_path: Path) -> dict:
@@ -106,11 +117,18 @@ def generate_chunks(
     }:
         raise ValueError(f"Unsupported rendering strategy: {strategy}")
 
-    pages = [Page.model_validate(page) for page in document["pages"]]
+    prepared_pages, alignment_report = prepare_chunking_pages(document["pages"])
+
+    if alignment_report["unresolved"]:
+        raise ValueError(
+            f"Unresolved chunking elements: {metadata['accession_number']}"
+        )
+
+    pages = [Page.model_validate(page) for page in prepared_pages]
 
     canonical_elements = {
         element["id"]: element
-        for page in document["pages"]
+        for page in prepared_pages
         for element in page["elements"]
     }
 
@@ -150,31 +168,94 @@ def generate_chunks(
         add_special_tokens=True,
     )
 
+    validated_records = []
+
     for record, text, encoding in zip(records, texts, encodings, strict=True):
-        index = record["native_chunk"]["index"]
-        token_count = len(encoding.ids)
+        native = record["native_chunk"]
+        index = native["index"]
 
         if not get_chunk_content(record).strip():
             raise ValueError(f"Empty chunk: {metadata['accession_number']}:{index}")
 
-        if token_count > max_length:
-            raise ValueError(
-                f"Oversized chunk: "
-                f"{metadata['accession_number']}:{index} "
-                f"({token_count} > {max_length})"
+        candidates = [record]
+
+        if len(encoding.ids) > max_length:
+            if strategy != "canonical_table_context":
+                raise ValueError(
+                    f"Oversized native chunk: {metadata['accession_number']}:{index}"
+                )
+
+            try:
+                fragments = split_rendered_blocks(
+                    render_chunk_blocks(native, canonical_elements),
+                    native["header"],
+                    tokenizer,
+                    max_length,
+                )
+            except ValueError as error:
+                raise ValueError(
+                    f"Overflow splitting failed: "
+                    f"{metadata['accession_number']}:{index}: {error}"
+                ) from error
+
+            candidates = [
+                {
+                    "native_chunk": native,
+                    "rendered_pages": group_rendered_pages(blocks),
+                    "overflow_fragment": {
+                        "policy_version": OVERFLOW_POLICY_VERSION,
+                        "fragment_index": fragment_index,
+                        "fragment_count": len(fragments),
+                        "blocks": blocks,
+                    },
+                }
+                for fragment_index, blocks in enumerate(fragments)
+            ]
+
+        for candidate in candidates:
+            candidate_text = get_embedding_text(candidate)
+
+            token_count = (
+                len(encoding.ids)
+                if candidate is record
+                else len(
+                    tokenizer.encode(
+                        candidate_text,
+                        add_special_tokens=True,
+                    ).ids
+                )
             )
 
-        record["chunk_id"] = create_chunk_id(
-            metadata=metadata,
-            config=config,
-            chunker_version=chunker_version,
-            chunk_index=index,
-            embedding_text=text,
-        )
+            if token_count > max_length:
+                raise ValueError(
+                    f"Oversized chunk: "
+                    f"{metadata['accession_number']}:{index} "
+                    f"({token_count} > {max_length})"
+                )
 
-        record["embedding_token_count"] = token_count
+            identity_config = config
 
-    return records
+            if "overflow_fragment" in candidate:
+                identity_config = {
+                    **config,
+                    "overflow_policy_version": OVERFLOW_POLICY_VERSION,
+                    "overflow_fragment_index": candidate["overflow_fragment"][
+                        "fragment_index"
+                    ],
+                }
+
+            candidate["chunk_id"] = create_chunk_id(
+                metadata=metadata,
+                config=identity_config,
+                chunker_version=chunker_version,
+                chunk_index=index,
+                embedding_text=candidate_text,
+            )
+
+            candidate["embedding_token_count"] = token_count
+            validated_records.append(candidate)
+
+    return validated_records
 
 
 def chunk_corpus(

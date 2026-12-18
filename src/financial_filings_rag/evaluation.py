@@ -236,7 +236,9 @@ def resolve_anchor(
     containing_elements = [
         element["id"]
         for element in page["elements"]
-        if element["content_start_offset"] <= start
+        if element["content_start_offset"] is not None
+        and element["content_end_offset"] is not None
+        and element["content_start_offset"] <= start
         and end <= element["content_end_offset"]
     ]
 

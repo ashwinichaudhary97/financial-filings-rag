@@ -63,14 +63,14 @@ def render_table_fragment(
     return "\n".join(header + lines[body_start:])
 
 
-def render_chunk_pages(
+def render_chunk_blocks(
     native_chunk: dict,
     canonical_elements: dict,
 ) -> list[dict]:
-    """Render chunk content while preserving physical page attribution."""
+    """Render native blocks while preserving their source metadata."""
     native_elements = {element["id"]: element for element in native_chunk["elements"]}
 
-    page_blocks = {}
+    rendered = []
 
     for block in native_chunk["blocks"]:
         content = block["content"]
@@ -94,12 +94,30 @@ def render_chunk_pages(
                 parent_content=canonical_elements[parent_id]["content"],
             )
 
-        page_blocks.setdefault(block["page"], []).append(content)
+        rendered.append({**block, "content": content})
+
+    return rendered
+
+
+def group_rendered_pages(blocks: list[dict]) -> list[dict]:
+    """Group rendered blocks by physical page."""
+    page_blocks = {}
+
+    for block in blocks:
+        page_blocks.setdefault(block["page"], []).append(block["content"])
 
     return [
         {
             "page": page,
-            "content": "\n\n".join(blocks),
+            "content": "\n\n".join(contents),
         }
-        for page, blocks in page_blocks.items()
+        for page, contents in page_blocks.items()
     ]
+
+
+def render_chunk_pages(
+    native_chunk: dict,
+    canonical_elements: dict,
+) -> list[dict]:
+    """Render chunk content while preserving physical page attribution."""
+    return group_rendered_pages(render_chunk_blocks(native_chunk, canonical_elements))

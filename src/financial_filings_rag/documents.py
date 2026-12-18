@@ -48,6 +48,35 @@ def create_document(
         }
     )
 
+    fragment = record.get("overflow_fragment")
+
+    if fragment is not None:
+        blocks = fragment["blocks"]
+
+        metadata["element_ids"] = list(
+            dict.fromkeys(
+                element_id for block in blocks for element_id in block["element_ids"]
+            )
+        )
+
+        metadata["has_table"] = any(block["block_type"] == "Table" for block in blocks)
+
+        display_map = native["display_page_map"]
+
+        metadata["display_page_map"] = (
+            {
+                key: value
+                for key, value in display_map.items()
+                if int(key) in metadata["pages"]
+            }
+            if display_map
+            else None
+        )
+
+        metadata["overflow_fragment_index"] = fragment["fragment_index"]
+        metadata["overflow_fragment_count"] = fragment["fragment_count"]
+        metadata["overflow_policy_version"] = fragment["policy_version"]
+
     return Document(
         id=record["chunk_id"],
         page_content=get_embedding_text(record),

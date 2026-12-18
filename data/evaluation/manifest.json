@@ -1,16 +1,48 @@
 {
   "schema_version": 1,
-  "dataset_version": "v2",
-  "corpus_version": "v1",
+  "dataset_version": "v3",
+  "corpus_version": "v2",
   "storage_schema_version": 2,
   "parser": "sec2md",
   "parser_version": "0.1.25",
-  "question_count": 10,
+  "question_count": 20,
   "split_counts": {
-    "dev": 10,
+    "dev": 20,
     "heldout": 0
   },
   "sources": [
+    {
+      "accession_number": "0000104169-22-000012",
+      "ticker": "WMT",
+      "fiscal_year": 2022,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416922000012/wmt-20220131.htm",
+      "source_sha256": "fa85da66d1772c3f4f1b28814ab50da0400f8ee43b7aef6eab298ae59fae624f",
+      "canonical_sha256": "c02c4f33d7098823e09a96c750b793f4c89746976b8b8e9bc6c74fbb729e9d79"
+    },
+    {
+      "accession_number": "0000104169-23-000020",
+      "ticker": "WMT",
+      "fiscal_year": 2023,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416923000020/wmt-20230131.htm",
+      "source_sha256": "cc65be2cd7dfc0c42fb2a4a572c9ee1cc63c9b6255e2b71698a9770eb1a5c5c0",
+      "canonical_sha256": "c8c55d600346c97b8e8282ed853faaa1860a8ce221e880797fb9df95a094afb5"
+    },
+    {
+      "accession_number": "0000104169-24-000056",
+      "ticker": "WMT",
+      "fiscal_year": 2024,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416924000056/wmt-20240131.htm",
+      "source_sha256": "4d7872873da1405367d9061db8cb58b35673d0739db8f04da5df51a0fae8f34f",
+      "canonical_sha256": "cb1dff41fdd1673e8618299ea26be6521d10535004b639b476c0a51cdfcdca48"
+    },
+    {
+      "accession_number": "0000104169-25-000021",
+      "ticker": "WMT",
+      "fiscal_year": 2025,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+      "source_sha256": "6647832131f7024e21d2d414003ec1c2cb5da1f7fbe2ae7e2ec3e911f6310a36",
+      "canonical_sha256": "1a0ea397c5336b684f4c6b425b32388be12b4ee3831a9cb4a3cfce8c4a1833f7"
+    },
     {
       "accession_number": "0000320193-22-000108",
       "ticker": "AAPL",
@@ -42,6 +74,38 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
       "source_sha256": "274361a794f84b24d75b4ee98bc8eff5a031b4fc1be1a1210dbc2b10d92c5179",
       "canonical_sha256": "6c3787e8f7b20fa8a8f2a0c6092041e3d382480bd848069831c40b3b0925c8b3"
+    },
+    {
+      "accession_number": "0000950170-23-035122",
+      "ticker": "MSFT",
+      "fiscal_year": 2023,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm",
+      "source_sha256": "40a63448cf7d8380c528d6df039e722270ae0d19fc9c7450226a396eb83d20e3",
+      "canonical_sha256": "3a2b1a151c5fa2fdf80cb34eb2cd255c3b54a0bd362a0bc02f69ae025b8fb7bf"
+    },
+    {
+      "accession_number": "0000950170-24-087843",
+      "ticker": "MSFT",
+      "fiscal_year": 2024,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+      "source_sha256": "01cc7750e904e14a2065ba0ddb639138f2e5b0591c8071a513ac1234a735602e",
+      "canonical_sha256": "14711b6915afaae0c01e3a38b90d40afa62c896d703ba07a806ae7134ef7430d"
+    },
+    {
+      "accession_number": "0000950170-25-100235",
+      "ticker": "MSFT",
+      "fiscal_year": 2025,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "source_sha256": "7475ad82dc11fc5e27bdbea995b44da0545778b966725ba42524953e4ac9ce2c",
+      "canonical_sha256": "bb4ffa22ccc003d7ee923e1e7b74fd79bf7a123b30de6fba80e34c0e5bafdcd6"
+    },
+    {
+      "accession_number": "0001564590-22-026876",
+      "ticker": "MSFT",
+      "fiscal_year": 2022,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/msft-10k_20220630.htm",
+      "source_sha256": "cc48e53a4052180eb7519599fc43f83f393baf5c0111d0511a514a6b751c73c5",
+      "canonical_sha256": "2868a75e4da208e17f2a188b75f8b47040093ddfbe6f37cc7ee5033ea92e0b8c"
     }
   ]
 }

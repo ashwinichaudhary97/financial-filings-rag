@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "config_version": "v2",
+  "collection_name": "financial_filings_rag_dense_baseline_400",
+  "dense_vector_name": "dense",
+  "content_payload_key": "page_content",
+  "metadata_payload_key": "metadata",
+  "chunking_config_version": "v2",
+  "embedding_config_version": "v1"
+}
