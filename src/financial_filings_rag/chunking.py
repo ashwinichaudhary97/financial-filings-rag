@@ -21,9 +21,9 @@ def load_chunking_config(config_path: Path) -> dict:
 def load_tokenizer(model_id: str):
     """Load an untruncated tokenizer for length measurement."""
     tokenizer = Tokenizer.from_pretrained(model_id)
-    tokenizer.truncation = None
-    tokenizer.padding = None
-    return tokenizer.compile()
+    tokenizer.no_truncation()
+    tokenizer.no_padding()
+    return tokenizer
 
 
 def create_chunk_id(
